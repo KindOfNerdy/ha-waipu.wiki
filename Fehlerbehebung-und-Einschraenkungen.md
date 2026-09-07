@@ -9,6 +9,7 @@
 - **API-Änderungen.** waipu hat serverseitig schon mehrfach ältere App-Versionen blockiert. Liefert die Integration plötzlich nichts mehr (Sender, EPG oder Aufnahmen alle leer), zuerst nach einem Update dieser Integration schauen, bevor man etwas anderes vermutet.
 - **Cloud-DVR-Funktionen brauchen das passende Abo.** Aufnahme-Buttons/Sensoren/der Kalender erscheinen nur bei Perfect, Perfect Plus oder O2 TV L/XL — serverseitig am Abo-Namen erkannt, nicht lokal überschreibbar.
 - **Die Android-TV-App-Zustandserkennung kann nur eine Richtung erkennen.** `current_activity` (genutzt, um den Zustand des media_players/die Verfügbarkeit der Select-Entity abzuleiten, siehe [Entities-Referenz](Entities-Referenz)) zeigt nur, ob waipu die Vordergrund-App ist — nie welcher Sender.
+- **EPG-Daten (und damit "jetzt"/"danach"/`upcoming`) können bei einer Programm-*Korrektur* bis zu der EPG-Cache-Gültigkeit veraltet sein.** Die Integration cached jeden abgerufenen EPG-Grid-Slot (ein 4h-Block) für die unter *Konfigurieren → EPG-Cache-Gültigkeit* eingestellte Dauer (Standard 60 Minuten, 0 deaktiviert das), um die Anzahl der Requests niedrig zu halten. Das betrifft **nicht**, welches Programm normalerweise als "jetzt"/"danach" angezeigt wird — das wird immer gegen die echte aktuelle Uhrzeit berechnet, nicht gegen den Zeitpunkt des letzten Abrufs. Es bedeutet nur: Eine *kurzfristige* Programmänderung (z. B. eine Sportübertragung, die länger läuft) kann bis zu dieser Gültigkeitsdauer brauchen, bis sie hier ankommt, statt der bisherigen ca. 5 Minuten.
 
 ## Häufige Probleme
 
