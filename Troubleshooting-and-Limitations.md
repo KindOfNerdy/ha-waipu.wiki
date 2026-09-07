@@ -1,5 +1,7 @@
 # Troubleshooting and Limitations
 
+🇩🇪 [Deutsch](Fehlerbehebung-und-Einschraenkungen)
+
 ## Known limitations
 
 - **No per-channel deep linking.** Neither the waipu tvOS nor the waipu Android TV app expose a public deep link to switch channels. App launch (via `select_source`, `play_media`, or the launch services) always opens to whatever the app itself was last showing. Android TV has two experimental workarounds — see [Android TV Channel Switching](Android-TV-Channel-Switching) — Apple TV has none; the channel has to be picked manually after launch.

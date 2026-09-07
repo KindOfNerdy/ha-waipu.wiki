@@ -1,5 +1,7 @@
 # Automations and Scripts
 
+🇩🇪 [Deutsch](Automatisierungen-und-Skripte)
+
 > Examples below use entity ids like `sensor.ard_jetzt` (reliable — always
 > `<station>_jetzt`/`_danach`) and, where a device-grouped entity is
 > needed (media_player, select, the recording sensors), a placeholder

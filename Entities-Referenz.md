@@ -1,0 +1,92 @@
+# Entities-Referenz
+
+🇬🇧 [English](Entities-Reference)
+
+> Die Entity-IDs unten sind beispielhaft, nicht garantiert — sie hängen von
+> deiner Einrichtungs-Historie ab (das Umbenennen eines Geräts benennt
+> bereits angelegte Entity-IDs nicht um). Die tatsächlichen unter
+> *Entwicklerwerkzeuge → Zustände* nachschauen; die sender-spezifischen
+> (`sensor.<sender>_jetzt` etc.) sind verlässlich, da `<sender>` immer die
+> waipu-Sender-ID ist.
+
+## Gerät: waipu Senderübersicht
+
+Ein Satz pro Sender in *Sichtbare Sender* (oder deinen live-Favoriten, im Modus *Nur Favoriten*).
+
+### `sensor.<sender>_jetzt`
+
+Zustand: Titel des aktuell laufenden Programms. `entity_picture`: das Vorschaubild der Sendung, sonst das Sender-Logo.
+
+Attribute:
+
+| Attribut | Hinweise |
+|---|---|
+| `program_id`, `station_id` | |
+| `start_time`, `stop_time` | ISO-Zeitstempel |
+| `duration_minutes` | |
+| `episode_title`, `genre`, `series_id` | `series_id` wird für `waipu.create_serial_recording`/`waipu.delete_serial_recording` benötigt — siehe [Services-Referenz](Services-Referenz) |
+| `recording_forbidden` | Sender-seitige Einschränkung — diese Sendung kann nicht aufgenommen werden |
+| `description` | Sendungstext. Wird separat pro Programm-ID geholt, kann direkt nach einem Programmwechsel kurz fehlen |
+| `parental_guidance` | FSK-Einstufung, z. B. `fsk-0`, `fsk-16` |
+| `rerun` | Ob es eine Wiederholung ist |
+
+### `sensor.<sender>_danach`
+
+Gleiche Form wie `_jetzt`, für das nächste Programm, plus:
+
+| Attribut | Hinweise |
+|---|---|
+| `upcoming` | Liste aus `{program_id, title, start_time}` für alles, was weiter draußen im bereits geholten EPG-Fenster liegt (bis zu 6h im Voraus), über dieses eine Programm hinaus. `program_id` hier kann direkt in `waipu.create_recording` genutzt werden — siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). |
+
+### Der sender-spezifische Aufnahme-Button
+
+Plant eine Cloud-Aufnahme für das, was gerade auf diesem Sender läuft. Nur bei DVR-fähigem Abo angelegt; nicht verfügbar, wenn gerade nichts läuft oder das Programm `recording_forbidden` ist.
+
+## Gerät: waipu Wiedergabe
+
+TV-Wiedergabesteuerung — ein Satz pro Konfigurationseintrag, unabhängig davon, wie viele Sender ausgewählt sind.
+
+### Die media_player-Entity
+
+Kein echter Player — waipu-Streams sind Widevine-DRM-geschützt, HA kann sie nicht abspielen. Das ist eine *Steueroberfläche*, die Aktionen an den konfigurierten Fernseher weiterreicht.
+
+- **`source_list`** — deine sichtbaren Sendernamen; **`select_source`** startet die waipu-App auf dem konfigurierten Fernseher (Apple TV hat Vorrang, falls beide konfiguriert sind — nutze die dedizierten Services, um trotzdem gezielt eins anzusprechen).
+- **`turn_on`** stellt den Sender wieder her, der vor dem letzten `turn_off` gewählt war. **`turn_off`** schaltet den echten Fernseher aus.
+- **Lautstärke rauf/runter/stumm**: an den echten Fernseher weitergereicht. Auf Apple TV werden Lautstärke-Pegel und Stumm-Status auch von dort zurückgelesen. Auf Android TV gibt es keinen absoluten Pegel, nur diskrete Tasten.
+- **Weiter-/Zurück-Taste (Skip-Symbole)**, nur Android TV: wechselt den Sender per D-Pad-Navigation. Siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel) für die genaue Funktionsweise und die Einschränkung.
+- **`state`** wird live von der echten TV-Entity gelesen — wird der Fernseher anders ausgeschaltet (eigene Fernbedienung, andere Automatisierung, HDMI-CEC, ...), spiegelt sich das auch hier wider. Auf Android TV folgen `state`/Quelle/Medieninfo außerdem dem `current_activity`-Attribut der `androidtv_remote`-Entity: waipu anders zu öffnen setzt `state` auf `playing`, zu einer anderen App zu wechseln (Netflix, ...) setzt ihn zurück auf `idle` — das erkennt nur, *dass* waipu offen ist, nie *welcher* Sender.
+
+Attribute: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (von dem, was vermutlich gerade läuft), `target_apple_tv`/`target_android_tv` (je nachdem, was konfiguriert ist).
+
+### Die Sender-Select-Entity
+
+Ein reines Sender-Dropdown, unabhängig von "steuert den ganzen Fernseher" — praktisch, wenn dein Dashboard schon den nativen media_player des Fernsehers für Ein/Aus, Lautstärke und andere Apps wie Netflix nutzt, und du nur eine leichtgewichtige Möglichkeit willst, daneben zu einem waipu-Sender zu springen. Teilt sich den "aktuell eingestellter Sender"-Zustand mit der media_player-Entity oben — beide aktualisieren sich gegenseitig, inklusive des oben beschriebenen Zurücksetzens bei App-Wechsel auf Android TV.
+
+### Android-TV-Shortcut-Buttons
+
+Nur angelegt, sobald eine **Android-TV remote-Entity** konfiguriert ist — drei Buttons, die zur Live-TV-Ansicht (`waipu://tv`), zum EPG (`waipu://epg`) und zu den Aufnahmen (`waipu://recordings`) springen.
+
+Praktisch für ein Dashboard, das per Tap zwischen Bereichen wechselt, ohne dass dazwischen etwas erst laden muss — keiner davon ist ein sender-spezifischer Deep-Link.
+
+## Gerät: waipu Aufnahmen
+
+Aufnahme-Verwaltung — abgetrennt von "waipu Wiedergabe" (das ist reine TV-Wiedergabesteuerung), da es ein eigenständiges Thema ist. Alle Entities hier brauchen ein DVR-fähiges Abo.
+
+### Der Aufnahmen-Kalender
+
+Jede geplante / laufende / fertige Cloud-Aufnahme als HA-Kalender.
+
+Die Event-Beschreibung beginnt mit dem Episodentitel und dem echten Sendungstext (separat geholt, kann direkt nach einer neu geplanten Aufnahme kurz fehlen), dann Status/Sender/Fortschritt, dann Angesehen-Status (`Angesehen` / `Teilweise angesehen` / `Neu`).
+
+Die eigenen Attribute der Entity (spiegeln dieselbe nächste/aktuelle Aufnahme wie `event`, da HA-Kalender-Entities nur die Zustands-Attribute eines Events liefern) enthalten dieselben Fakten als saubere Einzelfelder statt nur der Freitext-Beschreibung:
+
+`recording_id`, `program_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
+
+### Zwei Aufnahme-Zähler-Sensoren
+
+- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, date}]`, neueste zuerst.
+- **Aufnahmen gesamt** — Zustand: Anzahl. Attribute: `by_status` (Anzahl pro `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus dieselbe `recordings`-Liste wie oben.
+
+### Serien-Aufnahmen
+
+Keine eigene Entity — komplett über `waipu.create_serial_recording`/`waipu.delete_serial_recording` gesteuert, anhand des `series_id`-Attributs eines Programms (siehe `sensor.<sender>_jetzt` oben). **Experimentell**, siehe [Services-Referenz](Services-Referenz).

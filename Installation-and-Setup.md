@@ -1,5 +1,7 @@
 # Installation and Setup
 
+🇩🇪 [Deutsch](Installation-und-Einrichtung)
+
 ## Install
 
 **HACS (recommended)**

@@ -1,4 +1,4 @@
-**[Home](Home)**
+**[Home](Home)** · 🇩🇪 [Startseite](Home-DE)
 
 - [Installation and Setup](Installation-and-Setup)
 - [Entities Reference](Entities-Reference)
@@ -6,5 +6,14 @@
 - [Android TV Channel Switching](Android-TV-Channel-Switching)
 - [Automations and Scripts](Automations-and-Scripts)
 - [Troubleshooting and Limitations](Troubleshooting-and-Limitations)
+
+**🇩🇪 Deutsch**
+
+- [Installation und Einrichtung](Installation-und-Einrichtung)
+- [Entities-Referenz](Entities-Referenz)
+- [Services-Referenz](Services-Referenz)
+- [Android-TV-Senderwechsel](Android-TV-Senderwechsel)
+- [Automatisierungen und Skripte](Automatisierungen-und-Skripte)
+- [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)
 
 [README](https://github.com/KindOfNerdy/ha-waipu#readme)

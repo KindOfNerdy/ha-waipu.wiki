@@ -1,5 +1,7 @@
 # Services Reference
 
+🇩🇪 [Deutsch](Services-Referenz)
+
 All seven services live under the `waipu` domain.
 
 ## `waipu.create_recording`

@@ -1,0 +1,151 @@
+# Automatisierungen und Skripte
+
+🇬🇧 [English](Automations-and-Scripts)
+
+> Die Beispiele unten nutzen Entity-IDs wie `sensor.ard_jetzt` (verlässlich —
+> immer `<sender>_jetzt`/`_danach`) und, wo eine geräte-gruppierte Entity
+> gebraucht wird (media_player, select, die Aufnahme-Sensoren), einen
+> Platzhalter markiert mit `# passe an deine Entity-ID an` — die echte unter
+> *Entwicklerwerkzeuge → Zustände* nachschauen, siehe den Hinweis in
+> [Entities-Referenz](Entities-Referenz).
+
+## Eine Sendung für später am Tag aufnehmen (nicht nur "jetzt")
+
+`waipu.create_recording` akzeptiert jede `program_id`, nicht nur die aktuell laufende — die ist nur der Standard, wenn man sie weglässt. Der Baustein für alles, was weiter draußen liegt, ist das `upcoming`-Attribut von `sensor.<sender>_danach`, eine Liste aus `{program_id, title, start_time}` für alles im bereits geholten EPG-Fenster (bis zu 6h im Voraus) über das direkt nächste Programm hinaus.
+
+**Skript: das N-te Vorschau-Programm eines Senders aufnehmen**
+
+```yaml
+script:
+  waipu_record_upcoming:
+    alias: "waipu: Sendung aus der Vorschau aufnehmen"
+    fields:
+      station_id:
+        description: waipu station id, e.g. ard
+        example: ard
+      index:
+        description: Position in der upcoming-Liste (0 = die nächste danach)
+        example: 0
+    sequence:
+      - service: waipu.create_recording
+        data:
+          station_id: "{{ station_id }}"
+          program_id: >-
+            {{ state_attr('sensor.' ~ station_id ~ '_danach', 'upcoming')[index | int].program_id }}
+```
+
+Mit `station_id: ard, index: 2` aufrufen, um das 3. nach "danach" gelistete Programm auf ARD aufzunehmen. Da `upcoming` auch `title`/`start_time` mitbringt, funktioniert dieselbe Vorlage auch in einer Benachrichtigung, um zu bestätigen, was tatsächlich geplant wurde:
+
+```yaml
+- service: notify.mobile_app_your_phone
+  data:
+    message: >-
+      Aufnahme geplant: {{ state_attr('sensor.ard_danach', 'upcoming')[2].title }}
+      um {{ state_attr('sensor.ard_danach', 'upcoming')[2].start_time }}
+```
+
+**Dashboard-Dropdown: eine Sendung per Name statt per Index wählen**
+
+Eine [Vorlagen-`select`](https://www.home-assistant.io/integrations/select/#configuration-variables)-Entity kann dasselbe `upcoming`-Attribut in ein Dropdown verwandeln — ein Eintrag auswählen plant sofort die Aufnahme, kein Index-Zählen nötig:
+
+```yaml
+template:
+  - select:
+      - name: "ARD Sendung aufnehmen"
+        unique_id: waipu_ard_pick_recording
+        state: "Sendung wählen …"
+        options: >-
+          {{ state_attr('sensor.ard_danach', 'upcoming')
+             | map(attribute='title') | list }}
+        select_option:
+          - service: waipu.create_recording
+            data:
+              station_id: ard
+              program_id: >-
+                {{ state_attr('sensor.ard_danach', 'upcoming')
+                   | selectattr('title', 'eq', option)
+                   | map(attribute='program_id') | first }}
+```
+
+`select.ard_sendung_aufnehmen` als Entities-/Dropdown-Karte zu einem Dashboard hinzufügen, und jeder Vorschau-Titel auf ARD wird zur Ein-Klick-Aufnahme. Für jeden gewünschten Sender eins duplizieren (oder eine allgemeinere Version bauen, gesteuert über ein `input_select` mit Sendern, falls du einen Picker für alle willst) — ein Titel, der zweimal im Fenster auftaucht, löst zur jeweils ersten `program_id` auf, was in der Praxis selten genug vorkommt, um bei den meisten Programmen egal zu sein.
+
+## Eine ganze Serie aufnehmen (experimentell)
+
+`waipu.create_serial_recording` braucht eine `series_id`, die aktuell laufende/kommende Programme schon mitbringen (siehe [Entities-Referenz](Entities-Referenz)) — die einfachste Version zeigt also einfach auf das, was gerade läuft:
+
+```yaml
+script:
+  waipu_record_series:
+    alias: "waipu: Serie aufnehmen"
+    fields:
+      station_id:
+        description: waipu station id, e.g. ard
+        example: ard
+    sequence:
+      - service: waipu.create_serial_recording
+        data:
+          station_id: "{{ station_id }}"
+          # program_id weggelassen — Standard: aktuell laufendes Programm
+```
+
+Um sie später wieder zu stoppen, braucht man nur die `series_id`, keine ID, die der Erstell-Aufruf zurückgegeben haben könnte — `waipu.delete_serial_recording` sucht die aktive Regel selbst:
+
+```yaml
+script:
+  waipu_stop_series_recording:
+    alias: "waipu: Serien-Aufnahme beenden"
+    fields:
+      series_id:
+        description: series_id des Programms, z. B. aus sensor.<sender>_jetzt
+        example: "104121"
+      also_delete_finished:
+        description: Bereits aufgenommene Folgen mit löschen?
+        default: false
+    sequence:
+      - service: waipu.delete_serial_recording
+        data:
+          series_id: "{{ series_id }}"
+          delete_finished_recordings: "{{ also_delete_finished }}"
+```
+
+Da das unverifiziert gegen eine echte Antwort ist (siehe [Services-Referenz](Services-Referenz)), beide Skripte eher als Ausgangspunkt behandeln, den man anpasst, sobald man sie tatsächlich ausprobiert hat.
+
+## Benachrichtigen, wenn eine neue Aufnahme fertig ist
+
+```yaml
+automation:
+  - alias: "waipu: neue Aufnahme fertig"
+    trigger:
+      - platform: state
+        entity_id: sensor.waipu_aufnahmen_neue_aufnahmen   # passe an deine Entity-ID an
+    condition:
+      - condition: template
+        value_template: "{{ trigger.to_state.state | int > trigger.from_state.state | int }}"
+    action:
+      - service: notify.mobile_app_your_phone
+        data:
+          message: >-
+            Neue Aufnahme: {{ state_attr(trigger.entity_id, 'recordings')[0].title }}
+```
+
+## Zu einem Sender springen, per Skript
+
+Die Select-Entity zu nutzen macht das unabhängig davon, ob Apple TV oder Android TV konfiguriert ist, und unabhängig davon, was gerade schon auf dem media_player läuft:
+
+```yaml
+script:
+  waipu_watch:
+    alias: "waipu: Sender schauen"
+    fields:
+      channel:
+        description: Anzeigename des Senders, genau wie im Dropdown
+        example: "Das Erste"
+    sequence:
+      - service: select.select_option
+        target:
+          entity_id: select.waipu_wiedergabe_sender_wahlen   # passe an deine Entity-ID an
+        data:
+          option: "{{ channel }}"
+```
+
+`media_player.select_source` an der media_player-Entity funktioniert genauso und nimmt dieselben Sendernamen — je nachdem, welche Entity das eigene Dashboard schon nutzt.

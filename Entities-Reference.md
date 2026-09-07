@@ -1,5 +1,7 @@
 # Entities Reference
 
+🇩🇪 [Deutsch](Entities-Referenz)
+
 > Exact entity ids below are illustrative, not guaranteed — they depend on
 > your setup history (renaming a device doesn't rename entity ids already
 > created against it). Check *Developer Tools → States* for yours; the
