@@ -18,17 +18,19 @@
 
 2FA wird nicht unterstützt — siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen).
 
+Direkt nach dem Login zeigt der Einrichtungsassistent einen weiteren Schritt zum Koppeln von **Apple TV** und/oder **Android TV** — siehe die ersten drei Zeilen der Tabelle unten. Alle drei Felder sind optional und unabhängig voneinander, der Schritt kann auch einfach übersprungen werden (leeres Formular absenden); alles darin lässt sich später über *Konfigurieren* genauso nachtragen oder ändern wie die restlichen Optionen.
+
 ## Optionen (*Konfigurieren* an der Integration)
 
-Jedes Feld unten ist optional außer *Sichtbare Sender*, und jedes Feld kann später auf demselben Weg geändert werden. Apple TV und Android TV sind **komplett unabhängig** — eins, beide oder keins einrichten.
+Jedes Feld unten ist optional außer *Sichtbare Sender*, und jedes Feld kann später auf demselben Weg geändert werden — die Apple-TV-/Android-TV-Felder erscheinen auch schon während der Ersteinrichtung (siehe oben). Apple TV und Android TV sind **komplett unabhängig** — eins, beide oder keins einrichten.
 
 | Feld | Was es macht |
 |---|---|
-| **Sichtbare Sender** | Welche Sender HA-Entities bekommen. Ein volles waipu-Paket kann 300+ Sender bedeuten — begrenzt das auf die, für die du tatsächlich Sensoren/Buttons willst. Standardmäßig deine waipu-Favoriten (oder die ersten 25 nutzbaren Sender, falls du keine hast) statt alles vorauszuwählen. Wird komplett ignoriert, wenn *Kanalnummer-Basis* auf *Nur Favoriten* steht — siehe unten. |
 | **Apple-TV media_player** | Deine vorhandene Apple-TV-`media_player`-Entity (aus der Core-Integration `apple_tv`), z. B. `media_player.wohnzimmer_apple_tv`. |
 | **Apple-TV remote** | Die passende `remote`-Entity, zum Senden eigener Tastenfolgen. Wird intern von dieser Integration nicht genutzt. |
-| **waipu-App Bundle-ID** | Standard `de.exaring.waipu.tvos`. Falls der Start nicht klappt, die echte Bundle-ID vom Apple TV mit pyatv auslesen: `atvremote --id <AppleTV-MAC> apps`. |
 | **Android-TV remote-Entity** | Deine `remote`-Entity aus der offiziellen [`androidtv_remote`](https://www.home-assistant.io/integrations/androidtv_remote/)-Integration — **nicht** die alte ADB-basierte `androidtv`-Integration, die hier nicht unterstützt wird. |
+| **Sichtbare Sender** | Welche Sender HA-Entities bekommen. Ein volles waipu-Paket kann 300+ Sender bedeuten — begrenzt das auf die, für die du tatsächlich Sensoren/Buttons willst. Standardmäßig deine waipu-Favoriten (oder die ersten 25 nutzbaren Sender, falls du keine hast) statt alles vorauszuwählen. Wird komplett ignoriert, wenn *Kanalnummer-Basis* auf *Nur Favoriten* steht — siehe unten. |
+| **waipu-App Bundle-ID** | Standard `de.exaring.waipu.tvos`. Falls der Start nicht klappt, die echte Bundle-ID vom Apple TV mit pyatv auslesen: `atvremote --id <AppleTV-MAC> apps`. |
 | **waipu-App-Link** | Standard `waipu://tv` (öffnet die Live-TV-Ansicht der App). Eine reine Package-ID hat früher funktioniert, wurde aber nach einer Play-Store-Änderung unzuverlässig — siehe die [androidtv_remote-Dokumentation](https://www.home-assistant.io/integrations/androidtv_remote/). Überschreiben, um stattdessen auf einem anderen Bereich zu landen (`waipu://epg`, `waipu://recordings`) oder falls dein Gerät einen anderen Wert braucht (z. B. `o2 TV powered by waipu.tv`). |
 | **Kanalnummer-Basis** | `Nur Favoriten` (Standard) oder `Alle Sender`. Nur relevant für die beiden Android-TV-Senderwechsel-Mechanismen — siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel), das ist die eine Einstellung, die zu dem passen muss, was die waipu-App gerade zeigt. `Nur Favoriten` lässt außerdem jede HA-Entity (Sensoren, Aufnahme-Buttons, die Sender-Liste des media_players) live deinen waipu-Favoriten folgen, *Sichtbare Sender* wird ignoriert. |
 | **Wartezeit vor Senderwahl auf Android TV** | Sekunden Wartezeit nach dem App-Start, bevor Senderwechsel-Tasten gesendet werden (Standard 4). `remote.turn_on` bestätigt nur den Einschaltzustand des Fernsehers, nicht dass die App tatsächlich fertig gestartet ist — bei zu kurzer Wartezeit werden die Tasteneingaben stillschweigend ignoriert. Erhöhen, falls das Umschalten direkt nach einem Kaltstart (TV/App war komplett aus) nicht auf dem richtigen Sender landet. |
