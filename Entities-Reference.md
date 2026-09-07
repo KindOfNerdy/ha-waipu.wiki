@@ -85,7 +85,7 @@ The entity's own attributes (reflecting the same next/current recording as `even
 
 ### Two recording-count sensors
 
-- **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, date}]`, newest first.
+- **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, episode_title, date, recording_id, series_id}]`, newest first. `recording_id` works with `waipu.delete_recording`, `series_id` (may be `None`) with `waipu.delete_serial_recording`.
 - **Total recordings** — state: count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` list as above.
 
 ### Serial (series) recordings

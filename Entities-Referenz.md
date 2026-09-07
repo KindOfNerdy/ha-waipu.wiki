@@ -86,7 +86,7 @@ Die eigenen Attribute der Entity (spiegeln dieselbe nächste/aktuelle Aufnahme w
 
 ### Zwei Aufnahme-Zähler-Sensoren
 
-- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, date}]`, neueste zuerst.
+- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, episode_title, date, recording_id, series_id}]`, neueste zuerst. `recording_id` funktioniert mit `waipu.delete_recording`, `series_id` (kann `None` sein) mit `waipu.delete_serial_recording`.
 - **Aufnahmen gesamt** — Zustand: Anzahl. Attribute: `by_status` (Anzahl pro `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus dieselbe `recordings`-Liste wie oben.
 
 ### Serien-Aufnahmen
