@@ -9,7 +9,6 @@
 - **API breakage.** waipu has blocked older app versions server-side more than once. If the integration suddenly returns nothing (stations, EPG, or recordings all empty), check for an update to this integration before assuming something else is wrong.
 - **Cloud DVR features need the right subscription.** Recording buttons/sensors/the calendar only appear for Perfect, Perfect Plus, or O2 TV L/XL — detected from your subscription's name server-side, not something you can override locally.
 - **Android TV app-state detection is one-directional in what it can tell you.** `current_activity` (used to derive the media_player's state/select entity availability, see [Entities Reference](Entities-Reference)) only reveals whether waipu is the foreground app — never which channel.
-- **EPG data (and with it "now"/"next"/`upcoming`) can be up to an hour stale for a schedule *correction*.** The integration fetches the EPG in 4h blocks and caches each one for an hour to keep request volume down, since the fetch window covers the whole rest of the current day. This doesn't affect which program shows as "now"/"next" under normal circumstances — that's always computed against the real current time, not against when the block was last fetched. It only means a *last-minute* schedule change (e.g. a live sports broadcast overrunning) can take up to an hour to show up here, instead of the ~5 minutes it used to.
 
 ## Common issues
 
