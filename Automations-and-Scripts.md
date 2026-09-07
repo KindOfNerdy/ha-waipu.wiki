@@ -129,7 +129,7 @@ automation:
 
 ## Dashboard: list of already-recorded shows
 
-`sensor.waipu_aufnahmen_aufnahmen_gesamt`'s `recordings` attribute holds every recording regardless of status, newest first — `status` is one of `SCHEDULED`, `RECORDING`, `FINISHED`, or `FAILED`. Filter it down to `FINISHED` for a flat "already recorded" list, e.g. with a Markdown card (swap the filter value for `RECORDING` to list what's currently taping, or `SCHEDULED` for what's queued up):
+`sensor.waipu_aufnahmen_aufnahmen_gesamt`'s `recordings` attribute holds every recording regardless of status, newest first — `status` is one of `SCHEDULED`, `RECORDING`, `FINISHED`, or `FAILED`. Each entry also carries `is_new`/`fully_watched`/`partially_watched`. Filter `status` down to `FINISHED` for a flat "already recorded" list, e.g. with a Markdown card (swap the filter value for `RECORDING` to list what's currently taping, or `SCHEDULED` for what's queued up):
 
 ```yaml
 type: markdown
@@ -138,10 +138,28 @@ content: >-
   {% for r in state_attr('sensor.waipu_aufnahmen_aufnahmen_gesamt', 'recordings')
      | selectattr('status', 'eq', 'FINISHED') | list %}
   - **{{ r.title }}**{% if r.episode_title %} – {{ r.episode_title }}{% endif %} ({{ r.date }})
+    {%- if r.is_new %} 🆕{% elif r.fully_watched %} ✓{% elif r.partially_watched %} ◐{% endif %}
   {% else %}
   Nothing finished yet.
   {% endfor %}
 ```
+
+That adds a watched-status marker (🆕 new / ✓ fully watched / ◐ partially watched) after each title — drop the `{%- if ... %}...{% endif %}` part again if you don't want it.
+
+**A separate card for just the unwatched ones:** simplest is pointing the same kind of card at `sensor.waipu_aufnahmen_neue_aufnahmen` instead — its `recordings` list is already filtered to `is_new` entries only, no template filter needed:
+
+```yaml
+type: markdown
+title: Unwatched recordings
+content: >-
+  {% for r in state_attr('sensor.waipu_aufnahmen_neue_aufnahmen', 'recordings') %}
+  - **{{ r.title }}**{% if r.episode_title %} – {{ r.episode_title }}{% endif %} ({{ r.date }})
+  {% else %}
+  Nothing new.
+  {% endfor %}
+```
+
+(To combine "unwatched" with another condition, e.g. only *finished* unwatched recordings, filter `sensor.waipu_aufnahmen_aufnahmen_gesamt`'s list instead: `| selectattr('status', 'eq', 'FINISHED') | selectattr('is_new')`.)
 
 The recordings calendar (`calendar.waipu_aufnahmen`) lists every recording too, any status — a standard calendar card browsed to a past date shows the same thing without templating, just one month at a time instead of a flat list.
 

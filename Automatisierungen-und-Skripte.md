@@ -130,7 +130,7 @@ automation:
 
 ## Dashboard: Liste der bereits aufgenommenen Sendungen
 
-Das `recordings`-Attribut von `sensor.waipu_aufnahmen_aufnahmen_gesamt` enthält jede Aufnahme unabhängig vom Status, neueste zuerst — `status` ist eins von `SCHEDULED`, `RECORDING`, `FINISHED` oder `FAILED`. Auf `FINISHED` filtern ergibt eine flache "bereits aufgenommen"-Liste, z. B. mit einer Markdown-Karte (den Filterwert gegen `RECORDING` tauschen für das, was gerade läuft, oder `SCHEDULED` für das, was geplant ist):
+Das `recordings`-Attribut von `sensor.waipu_aufnahmen_aufnahmen_gesamt` enthält jede Aufnahme unabhängig vom Status, neueste zuerst — `status` ist eins von `SCHEDULED`, `RECORDING`, `FINISHED` oder `FAILED`. Jeder Eintrag hat außerdem `is_new`/`fully_watched`/`partially_watched`. `status` auf `FINISHED` filtern ergibt eine flache "bereits aufgenommen"-Liste, z. B. mit einer Markdown-Karte (den Filterwert gegen `RECORDING` tauschen für das, was gerade läuft, oder `SCHEDULED` für das, was geplant ist):
 
 ```yaml
 type: markdown
@@ -139,10 +139,28 @@ content: >-
   {% for r in state_attr('sensor.waipu_aufnahmen_aufnahmen_gesamt', 'recordings')
      | selectattr('status', 'eq', 'FINISHED') | list %}
   - **{{ r.title }}**{% if r.episode_title %} – {{ r.episode_title }}{% endif %} ({{ r.date }})
+    {%- if r.is_new %} 🆕{% elif r.fully_watched %} ✓{% elif r.partially_watched %} ◐{% endif %}
   {% else %}
   Noch keine abgeschlossene Aufnahme.
   {% endfor %}
 ```
+
+Das hängt eine Angesehen-Markierung (🆕 neu / ✓ komplett angesehen / ◐ teilweise angesehen) an jeden Titel — den `{%- if ... %}...{% endif %}`-Teil einfach weglassen, falls nicht gewünscht.
+
+**Eine eigene Karte nur für Ungesehenes:** am einfachsten dieselbe Kartenart auf `sensor.waipu_aufnahmen_neue_aufnahmen` zeigen lassen statt auf `_aufnahmen_gesamt` — dessen `recordings`-Liste ist schon auf `is_new`-Einträge gefiltert, kein Vorlagen-Filter nötig:
+
+```yaml
+type: markdown
+title: Ungesehene Aufnahmen
+content: >-
+  {% for r in state_attr('sensor.waipu_aufnahmen_neue_aufnahmen', 'recordings') %}
+  - **{{ r.title }}**{% if r.episode_title %} – {{ r.episode_title }}{% endif %} ({{ r.date }})
+  {% else %}
+  Nichts Neues.
+  {% endfor %}
+```
+
+(Um "ungesehen" mit einer weiteren Bedingung zu kombinieren, z. B. nur *fertige* ungesehene Aufnahmen, stattdessen die Liste von `sensor.waipu_aufnahmen_aufnahmen_gesamt` filtern: `| selectattr('status', 'eq', 'FINISHED') | selectattr('is_new')`.)
 
 Der Aufnahme-Kalender (`calendar.waipu_aufnahmen`) listet ebenfalls jede Aufnahme, egal welchen Status — eine normale Kalenderkarte zeigt dasselbe ohne Vorlage, wenn man in ein vergangenes Datum blättert, nur eben einen Monat auf einmal statt als flache Liste.
 

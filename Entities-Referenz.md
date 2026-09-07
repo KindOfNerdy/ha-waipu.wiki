@@ -86,8 +86,8 @@ Die eigenen Attribute der Entity (spiegeln dieselbe nächste/aktuelle Aufnahme w
 
 ### Zwei Aufnahme-Zähler-Sensoren
 
-- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, episode_title, date, status, recording_id, series_id}]`, neueste zuerst. `status` ist eins von `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — danach filtern, um eine "bereits aufgenommen"-Liste zu bauen, siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). `recording_id` funktioniert mit `waipu.delete_recording`, `series_id` (kann `None` sein) mit `waipu.delete_serial_recording`.
-- **Aufnahmen gesamt** — Zustand: Anzahl. Attribute: `by_status` (Anzahl pro `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus dieselbe `recordings`-Liste wie oben.
+- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, recording_id, series_id}]`, neueste zuerst — schon auf `is_new`-Einträge gefiltert (genau das ist der Zweck dieses Sensors). `status` ist eins von `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — danach (oder nach den Angesehen-Booleans) filtern, um eigene Listen zu bauen, siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). `recording_id` funktioniert mit `waipu.delete_recording`, `series_id` (kann `None` sein) mit `waipu.delete_serial_recording`.
+- **Aufnahmen gesamt** — Zustand: Anzahl. Attribute: `by_status` (Anzahl pro `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus dieselbe `recordings`-Feldform wie oben — aber ungefiltert (jede Aufnahme, egal welcher Status oder Angesehen-Zustand).
 
 ### Serien-Aufnahmen
 
