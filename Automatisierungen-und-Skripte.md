@@ -130,7 +130,7 @@ automation:
 
 ## Dashboard: Liste der bereits aufgenommenen Sendungen
 
-Das `recordings`-Attribut von `sensor.waipu_aufnahmen_aufnahmen_gesamt` enthält jede Aufnahme unabhängig vom Status, neueste zuerst — auf `FINISHED` filtern ergibt eine flache "bereits aufgenommen"-Liste, z. B. mit einer Markdown-Karte:
+Das `recordings`-Attribut von `sensor.waipu_aufnahmen_aufnahmen_gesamt` enthält jede Aufnahme unabhängig vom Status, neueste zuerst — `status` ist eins von `SCHEDULED`, `RECORDING`, `FINISHED` oder `FAILED`. Auf `FINISHED` filtern ergibt eine flache "bereits aufgenommen"-Liste, z. B. mit einer Markdown-Karte (den Filterwert gegen `RECORDING` tauschen für das, was gerade läuft, oder `SCHEDULED` für das, was geplant ist):
 
 ```yaml
 type: markdown

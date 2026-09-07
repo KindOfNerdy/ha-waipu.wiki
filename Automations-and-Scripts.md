@@ -129,7 +129,7 @@ automation:
 
 ## Dashboard: list of already-recorded shows
 
-`sensor.waipu_aufnahmen_aufnahmen_gesamt`'s `recordings` attribute holds every recording regardless of status, newest first — filter it down to `FINISHED` for a flat "already recorded" list, e.g. with a Markdown card:
+`sensor.waipu_aufnahmen_aufnahmen_gesamt`'s `recordings` attribute holds every recording regardless of status, newest first — `status` is one of `SCHEDULED`, `RECORDING`, `FINISHED`, or `FAILED`. Filter it down to `FINISHED` for a flat "already recorded" list, e.g. with a Markdown card (swap the filter value for `RECORDING` to list what's currently taping, or `SCHEDULED` for what's queued up):
 
 ```yaml
 type: markdown
