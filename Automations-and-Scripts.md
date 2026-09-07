@@ -35,7 +35,30 @@ Call it with `station_id: ard, index: 2` to record the 3rd program listed after 
       um {{ state_attr('sensor.ard_danach', 'upcoming')[2].start_time }}
 ```
 
-A dashboard could pair this with an `input_select` populated from the same attribute (via a template sensor or a dashboard card that reads it directly) to pick a program by name instead of by index — not built into the integration itself, since the useful shape of that picker depends a lot on the dashboard.
+**Dashboard dropdown: pick a program by name instead of by index**
+
+A [template `select`](https://www.home-assistant.io/integrations/select/#configuration-variables) entity can turn the same `upcoming` attribute into a dropdown — picking an entry immediately schedules the recording, no index-counting required:
+
+```yaml
+template:
+  - select:
+      - name: "ARD Sendung aufnehmen"
+        unique_id: waipu_ard_pick_recording
+        state: "Sendung wählen …"
+        options: >-
+          {{ state_attr('sensor.ard_danach', 'upcoming')
+             | map(attribute='title') | list }}
+        select_option:
+          - service: waipu.create_recording
+            data:
+              station_id: ard
+              program_id: >-
+                {{ state_attr('sensor.ard_danach', 'upcoming')
+                   | selectattr('title', 'eq', option)
+                   | map(attribute='program_id') | first }}
+```
+
+Add `select.ard_sendung_aufnehmen` to a dashboard as an entities/dropdown card, and every upcoming title on ARD becomes a one-click recording. Duplicate one per channel you want this for (or build a more generic version driven by an `input_select` of channels, if you want one picker for all of them) — a title that appears twice in the window resolves to whichever `program_id` comes first, which is rare enough in practice not to matter for most schedules.
 
 ## Notify when a new recording finishes
 
