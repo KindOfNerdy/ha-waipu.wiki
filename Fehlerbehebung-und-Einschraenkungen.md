@@ -23,6 +23,8 @@
 
 **Fehler "Kein Apple TV/Android TV in den Waipu-Optionen konfiguriert".** Genau das, was da steht — der jeweilige Fernseher ist nicht in *Konfigurieren* eingerichtet, oder (bei Services) die konfigurierte remote-/media_player-Entity existiert nicht mehr. In *Installation und Einrichtung* nachschauen.
 
+**Eine Reparatur-Meldung sagt, eine Apple-TV-/Android-TV-Entity wurde nicht gefunden.** Dieselbe Situation wie oben ("konfigurierte Entity existiert nicht mehr"), nur proaktiv erkannt — wird bei jedem Poll geprüft, taucht also schon unter *Einstellungen → Reparaturen* auf, bevor ein Service-Aufruf tatsächlich fehlschlägt. Unter *Konfigurieren* die richtige Entity neu auswählen (oder die Kopplung entfernen, falls nicht mehr genutzt); die Meldung verschwindet automatisch beim nächsten erfolgreichen Poll nach der Behebung.
+
 ## Einen echten Bug melden
 
-Erst den Abschnitt [Häufige Probleme](#h%C3%A4ufige-probleme) oben prüfen, dann ein Issue in dem Repository öffnen, aus dem installiert wurde (dieser Fork, oder das [Original](https://github.com/GB-1972/ha-waipu), falls dort installiert). Das Home-Assistant-Log rund um den Fehler mitschicken (`Einstellungen → System → Protokolle`, gefiltert auf `custom_components.waipu`).
+Erst den Abschnitt [Häufige Probleme](#h%C3%A4ufige-probleme) oben prüfen, dann ein Issue in dem Repository öffnen, aus dem installiert wurde (dieser Fork, oder das [Original](https://github.com/GB-1972/ha-waipu), falls dort installiert). Das Home-Assistant-Log rund um den Fehler mitschicken (`Einstellungen → System → Protokolle`, gefiltert auf `custom_components.waipu`), und idealerweise auch die Diagnose-Datei der Integration: *Einstellungen → Geräte & Dienste → waipu.tv → ⋮ → Diagnose herunterladen*. Das ist eine JSON-Datei mit geschwärzten Zugangsdaten/Tokens — unbedenklich anzuhängen, und liefert ein deutlich klareres Bild als nur das Log (Konfigurationsstand, letzter Update-Erfolg/-Fehler, Sender-/Aufnahme-Anzahl).

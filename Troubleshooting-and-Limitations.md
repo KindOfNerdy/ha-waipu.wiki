@@ -23,6 +23,8 @@
 
 **"Kein Apple TV/Android TV in den Waipu-Optionen konfiguriert" error.** Exactly what it says — the relevant TV isn't configured in *Configure*, or (for services) the configured remote/media_player entity no longer exists. Check *Installation and Setup*.
 
+**A Repairs notification says an Apple TV/Android TV entity wasn't found.** This is the same "configured entity no longer exists" situation above, caught proactively — checked on every poll, so it shows up under *Settings → Repairs* even before you hit a failing service call. Open *Configure* and reselect the correct entity (or remove that pairing if you no longer use it); the notification clears itself on the next successful poll once fixed.
+
 ## Reporting a real bug
 
-Check the [Troubleshooting](#common-issues) section above first, then open an issue on whichever repository you installed from (this fork, or [upstream](https://github.com/GB-1972/ha-waipu) if you're on the original). Include the Home Assistant log around the error (`Settings → System → Logs`, filtered to `custom_components.waipu`).
+Check the [Troubleshooting](#common-issues) section above first, then open an issue on whichever repository you installed from (this fork, or [upstream](https://github.com/GB-1972/ha-waipu) if you're on the original). Include the Home Assistant log around the error (`Settings → System → Logs`, filtered to `custom_components.waipu`), and ideally also the integration's diagnostics: *Settings → Devices & services → waipu.tv → ⋮ → Download diagnostics*. It's a JSON file with credentials/tokens redacted — safe to attach, and gives a much clearer picture than the log alone (config state, last update success/failure, station/recording counts).
