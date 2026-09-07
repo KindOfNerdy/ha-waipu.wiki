@@ -60,6 +60,47 @@ template:
 
 Add `select.ard_sendung_aufnehmen` to a dashboard as an entities/dropdown card, and every upcoming title on ARD becomes a one-click recording. Duplicate one per channel you want this for (or build a more generic version driven by an `input_select` of channels, if you want one picker for all of them) — a title that appears twice in the window resolves to whichever `program_id` comes first, which is rare enough in practice not to matter for most schedules.
 
+## Recording a whole series (experimental)
+
+`waipu.create_serial_recording` needs a `series_id`, which currently airing/upcoming programs already carry (see [Entities Reference](Entities-Reference)) — so the simplest version just points at whatever's on now:
+
+```yaml
+script:
+  waipu_record_series:
+    alias: "waipu: Serie aufnehmen"
+    fields:
+      station_id:
+        description: waipu station id, e.g. ard
+        example: ard
+    sequence:
+      - service: waipu.create_serial_recording
+        data:
+          station_id: "{{ station_id }}"
+          # program_id omitted — defaults to whatever's airing right now
+```
+
+To stop it again later, you only need the `series_id`, not any id the create call may have returned — `waipu.delete_serial_recording` looks up the active rule itself:
+
+```yaml
+script:
+  waipu_stop_series_recording:
+    alias: "waipu: Serien-Aufnahme beenden"
+    fields:
+      series_id:
+        description: series_id des Programms, z. B. aus sensor.<sender>_jetzt
+        example: "104121"
+      also_delete_finished:
+        description: Bereits aufgenommene Folgen mit löschen?
+        default: false
+    sequence:
+      - service: waipu.delete_serial_recording
+        data:
+          series_id: "{{ series_id }}"
+          delete_finished_recordings: "{{ also_delete_finished }}"
+```
+
+Since this is unverified against a real response (see [Services Reference](Services-Reference)), treat both scripts as a starting point to adjust once you've actually tried them.
+
 ## Notify when a new recording finishes
 
 ```yaml

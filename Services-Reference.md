@@ -1,6 +1,6 @@
 # Services Reference
 
-All five services live under the `waipu` domain.
+All seven services live under the `waipu` domain.
 
 ## `waipu.create_recording`
 
@@ -22,6 +22,33 @@ service: waipu.delete_recording
 data:
   recording_id: "1206434822"   # single id, or a list of ids
 ```
+
+## `waipu.create_serial_recording`
+
+**Experimental.** Records every future episode of a series, not just the given airing — uses a separate waipu API (`recording-scheduler.waipu.tv`) discovered in the web client, distinct from the regular recordings endpoint above. Requires a DVR-enabled subscription, and that the program actually has a `series_id` (a one-off broadcast doesn't).
+
+Only the *request* shapes were ever observed (in the waipu web client's own code) — no real response was seen, so this hasn't been confirmed against a live series yet. If it doesn't behave as described, that's why.
+
+```yaml
+service: waipu.create_serial_recording
+data:
+  station_id: ard          # required
+  program_id: "67ad0d26-…" # optional UUID of one episode — defaults to whatever's currently airing on that station; title and series_id are read from it
+```
+
+## `waipu.delete_serial_recording`
+
+**Experimental**, same caveat as above. Stops a series recording rule — future episodes are always cancelled; already-finished or currently-recording episodes are only deleted if you ask for it.
+
+```yaml
+service: waipu.delete_serial_recording
+data:
+  series_id: "104121"                    # required — from a sensor's series_id attribute, e.g. sensor.<station>_jetzt
+  delete_finished_recordings: false      # optional, default false
+  delete_running_recordings: false       # optional, default false
+```
+
+Looks up the currently active rule for that `series_id` internally (there's no need to know the rule's own id — created by `create_serial_recording`, never exposed elsewhere).
 
 ## `waipu.launch_on_apple_tv`
 

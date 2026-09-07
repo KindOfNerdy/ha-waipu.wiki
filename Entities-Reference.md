@@ -15,7 +15,7 @@ Attributes:
 | `program_id`, `station_id` | |
 | `start_time`, `stop_time` | ISO timestamps |
 | `duration_minutes` | |
-| `episode_title`, `genre`, `series_id` | |
+| `episode_title`, `genre`, `series_id` | `series_id` is needed for `waipu.create_serial_recording`/`waipu.delete_serial_recording` — see [Services Reference](Services-Reference) |
 | `recording_forbidden` | Broadcaster restriction — this program can't be recorded |
 | `description` | Program text. Fetched separately per program id, may be briefly missing right after the program changes |
 | `parental_guidance` | FSK rating, e.g. `fsk-0`, `fsk-16` |
@@ -53,24 +53,6 @@ Attributes: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_titl
 
 A plain channel dropdown, independent of "controls the whole TV" — useful if your dashboard already uses the TV's own native media_player for turn on/off, volume, and other apps like Netflix, and you just want a lightweight way to jump to a waipu channel alongside it. Shares the "currently tuned channel" state with `media_player.waipu_tv_wiedergabe` — either entity changing it updates both, including the Android TV "switched to a different app" clearing described above.
 
-### `calendar.waipu_tv_aufnahmen`
-
-Every scheduled / ongoing / finished cloud recording as a HA calendar. Only created for DVR-enabled subscriptions.
-
-Event description leads with the episode title and the program's actual text (fetched separately, may briefly be missing right after a new recording is scheduled), then status/station/progress, then watched status (`Angesehen` / `Teilweise angesehen` / `Neu`).
-
-The entity's own attributes (reflecting the same next/current recording as `event`, since HA calendar entities only expose one event's worth of state attributes) carry the same facts as clean separate fields instead of only the freetext description:
-
-`recording_id`, `program_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
-
-### `sensor.steuerung_neue_aufnahmen`
-
-State: count of unwatched recordings. Attribute `recordings`: `[{title, date}]`, newest first. Only created for DVR-enabled subscriptions.
-
-### `sensor.steuerung_aufnahmen_gesamt`
-
-State: total recording count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` list as above. Only created for DVR-enabled subscriptions.
-
 ### Android TV shortcut buttons
 
 Only created once an **Android TV remote entity** is configured:
@@ -80,3 +62,29 @@ Only created once an **Android TV remote entity** is configured:
 - `button.steuerung_aufnahmen_offnen_android_tv` — jump to recordings (`waipu://recordings`)
 
 Handy for a dashboard that flips between sections at a tap, without waiting for anything to finish loading in between — none of these are per-channel deep links.
+
+## Device: waipu Aufnahmesteuerung
+
+Recording management — split out from "waipu Steuerung" (which is TV playback control only) since it's a distinct concern. All entities here require a DVR-enabled subscription.
+
+### `calendar.waipu_tv_aufnahmen`
+
+Every scheduled / ongoing / finished cloud recording as a HA calendar.
+
+Event description leads with the episode title and the program's actual text (fetched separately, may briefly be missing right after a new recording is scheduled), then status/station/progress, then watched status (`Angesehen` / `Teilweise angesehen` / `Neu`).
+
+The entity's own attributes (reflecting the same next/current recording as `event`, since HA calendar entities only expose one event's worth of state attributes) carry the same facts as clean separate fields instead of only the freetext description:
+
+`recording_id`, `program_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
+
+### `sensor.steuerung_neue_aufnahmen`
+
+State: count of unwatched recordings. Attribute `recordings`: `[{title, date}]`, newest first.
+
+### `sensor.steuerung_aufnahmen_gesamt`
+
+State: total recording count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` list as above.
+
+### Serial (series) recordings
+
+No dedicated entity — managed entirely through `waipu.create_serial_recording`/`waipu.delete_serial_recording`, keyed by a program's `series_id` attribute (see `sensor.<station>_jetzt` above). **Experimental**, see [Services Reference](Services-Reference).
