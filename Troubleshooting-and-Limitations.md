@@ -1,0 +1,25 @@
+# Troubleshooting and Limitations
+
+## Known limitations
+
+- **No per-channel deep linking.** Neither the waipu tvOS nor the waipu Android TV app expose a public deep link to switch channels. App launch (via `select_source`, `play_media`, or the launch services) always opens to whatever the app itself was last showing. Android TV has two experimental workarounds — see [Android TV Channel Switching](Android-TV-Channel-Switching) — Apple TV has none; the channel has to be picked manually after launch.
+- **No 2FA.** waipu only supports plain password login today. If 2FA is ever enabled on your account, the login flow will stop working until this integration is reworked to support it.
+- **API breakage.** waipu has blocked older app versions server-side more than once. If the integration suddenly returns nothing (stations, EPG, or recordings all empty), check for an update to this integration before assuming something else is wrong.
+- **Cloud DVR features need the right subscription.** Recording buttons/sensors/the calendar only appear for Perfect, Perfect Plus, or O2 TV L/XL — detected from your subscription's name server-side, not something you can override locally.
+- **Android TV app-state detection is one-directional in what it can tell you.** `current_activity` (used to derive `media_player` state/select entity availability) only reveals whether waipu is the foreground app — never which channel. See [Entities Reference](Entities-Reference) for `media_player.waipu_tv_wiedergabe`.
+
+## Common issues
+
+**Android TV channel switching lands on the wrong channel.** Almost always a *Channel number basis* mismatch — see [Android TV Channel Switching](Android-TV-Channel-Switching) for the full explanation. Check what view the waipu app is currently showing and match the option to it.
+
+**Channel switch does nothing on a cold start.** `remote.turn_on` only confirms the TV powered on, not that the app finished starting — raise **Wait before channel switch on Android TV** in the options (see [Installation and Setup](Installation-and-Setup)).
+
+**`media_player.waipu_tv_wiedergabe` stays `idle` even though waipu is clearly on.** If it was opened some other way (its own remote, another automation) rather than through this integration, `state` should still flip to `playing` via `current_activity` — but only once the coordinator has picked that up. If it doesn't, confirm the configured Android TV remote entity's `current_activity` attribute actually shows the waipu package (`de.exaring.waipu`) — check its state under *Developer Tools → States*.
+
+**Recording entities/services don't show up at all.** Your subscription doesn't include cloud DVR — see *Cloud DVR features* above. This isn't configurable; it's read from your account.
+
+**"Kein Apple TV/Android TV in den Waipu-Optionen konfiguriert" error.** Exactly what it says — the relevant TV isn't configured in *Configure*, or (for services) the configured remote/media_player entity no longer exists. Check *Installation and Setup*.
+
+## Reporting a real bug
+
+Check the [Troubleshooting](#common-issues) section above first, then open an issue on whichever repository you installed from (this fork, or [upstream](https://github.com/GB-1972/ha-waipu) if you're on the original). Include the Home Assistant log around the error (`Settings → System → Logs`, filtered to `custom_components.waipu`).
