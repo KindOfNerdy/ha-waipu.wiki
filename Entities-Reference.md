@@ -14,7 +14,7 @@ One set per channel in *Visible channels* (or your live favorites, in *Favorites
 
 ### `sensor.<station>_jetzt`
 
-State: title of the currently airing program. `entity_picture`: the program's preview image, or the station logo if none.
+State: title of the currently airing program. `entity_picture`: the program's preview image, or the station logo if none. Flips over exactly on the known `stop_time`/`start_time`, not just on the next coordinator poll (every 5 minutes) — a timer is (re-)armed for that moment whenever the EPG data updates, so scheduled transitions land on time even with a large [EPG cache TTL](Installation-and-Setup#options-configure-on-the-integration).
 
 Attributes:
 

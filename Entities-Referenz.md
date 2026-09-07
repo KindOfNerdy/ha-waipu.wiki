@@ -15,7 +15,7 @@ Ein Satz pro Sender in *Sichtbare Sender* (oder deinen live-Favoriten, im Modus 
 
 ### `sensor.<sender>_jetzt`
 
-Zustand: Titel des aktuell laufenden Programms. `entity_picture`: das Vorschaubild der Sendung, sonst das Sender-Logo.
+Zustand: Titel des aktuell laufenden Programms. `entity_picture`: das Vorschaubild der Sendung, sonst das Sender-Logo. Wechselt exakt zur bekannten `stop_time`/`start_time` um, nicht erst beim nächsten Coordinator-Poll (alle 5 Minuten) — ein Timer wird bei jeder EPG-Aktualisierung neu auf diesen Zeitpunkt gesetzt, planmäßige Übergänge landen also pünktlich, auch bei großer [EPG-Cache-Gültigkeit](Installation-und-Einrichtung#optionen-konfigurieren-an-der-integration).
 
 Attribute:
 
