@@ -11,7 +11,7 @@
 
 ## Eine Sendung für später am Tag aufnehmen (nicht nur "jetzt")
 
-`waipu.create_recording` akzeptiert jede `program_id`, nicht nur die aktuell laufende — die ist nur der Standard, wenn man sie weglässt. Der Baustein für alles, was weiter draußen liegt, ist das `upcoming`-Attribut von `sensor.<sender>_danach`, eine Liste aus `{program_id, title, start_time}` für alles im bereits geholten EPG-Fenster (bis zu 6h im Voraus) über das direkt nächste Programm hinaus.
+`waipu.create_recording` akzeptiert jede `program_id`, nicht nur die aktuell laufende — die ist nur der Standard, wenn man sie weglässt. Der Baustein für alles, was weiter draußen liegt, ist das `upcoming`-Attribut von `sensor.<sender>_danach`, eine Liste aus `{program_id, title, episode_title, start_time, series_id}` für alles im bereits geholten EPG-Fenster (bis zu 6h im Voraus) über das direkt nächste Programm hinaus.
 
 **Skript: das N-te Vorschau-Programm eines Senders aufnehmen**
 

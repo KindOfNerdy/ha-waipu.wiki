@@ -35,7 +35,7 @@ Same shape as `_jetzt`, for the next program, plus:
 
 | Attribute | Notes |
 |---|---|
-| `upcoming` | List of `{program_id, title, start_time}` for everything further out in the already-fetched EPG window (up to 6h ahead), beyond just this one program. `program_id` here can be passed straight into `waipu.create_recording` — see [Automations and Scripts](Automations-and-Scripts). |
+| `upcoming` | List of `{program_id, title, episode_title, start_time, series_id}` for everything further out in the already-fetched EPG window (up to 6h ahead), beyond just this one program (`episode_title`/`series_id` are `None` when not applicable). `program_id` here can be passed straight into `waipu.create_recording`, and `series_id` into `waipu.create_serial_recording` — see [Automations and Scripts](Automations-and-Scripts). |
 
 ### The per-channel recording button
 
