@@ -11,6 +11,7 @@ Inoffizielle Home-Assistant-Integration für [waipu.tv](https://www.waipu.tv/). 
 - **[Services-Referenz](Services-Referenz)** — alle sieben `waipu.*`-Services mit Beispiel-Aufrufen.
 - **[Android-TV-Senderwechsel](Android-TV-Senderwechsel)** — wie die beiden Umschalt-Mechanismen tatsächlich funktionieren, und welche eine Einstellung zur App passen muss, sonst wird der falsche Sender gewählt.
 - **[Automatisierungen und Skripte](Automatisierungen-und-Skripte)** — durchgespielte Beispiele: eine Aufnahme für später planen, und andere nützliche Dinge zum Nachbauen.
+- **[Dashboard-Karten](Dashboard-Karten)** — direkt anpassbare Karten nur mit eingebauten Kartentypen: Kanalübersicht, Wiedergabe-Steuerung, Programmdetails, Aufnahmen.
 - **[Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)** — bekannte Einschränkungen, häufige Fehler, und was zuerst zu prüfen ist.
 
 ## Die drei Geräte

@@ -5,6 +5,7 @@
 - [Services Reference](Services-Reference)
 - [Android TV Channel Switching](Android-TV-Channel-Switching)
 - [Automations and Scripts](Automations-and-Scripts)
+- [Dashboard Cards](Dashboard-Cards)
 - [Troubleshooting and Limitations](Troubleshooting-and-Limitations)
 
 **🇩🇪 Deutsch**
@@ -14,6 +15,7 @@
 - [Services-Referenz](Services-Referenz)
 - [Android-TV-Senderwechsel](Android-TV-Senderwechsel)
 - [Automatisierungen und Skripte](Automatisierungen-und-Skripte)
+- [Dashboard-Karten](Dashboard-Karten)
 - [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)
 
 [README](https://github.com/KindOfNerdy/ha-waipu#readme)

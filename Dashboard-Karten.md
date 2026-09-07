@@ -1,0 +1,101 @@
+# Dashboard-Karten
+
+🇬🇧 [English](Dashboard-Cards)
+
+Ein paar direkt anpassbare Karten, nur mit eingebauten Home-Assistant-Kartentypen — keine HACS-Frontend-Cards nötig. Entity-IDs auf deine eigenen anpassen, siehe der Hinweis in [Entities-Referenz](Entities-Referenz). Weitere aufgabenspezifische Beispiele (ein Skript für "die n-te Sendung aus der Vorschau aufnehmen", eine "bereits aufgenommen"-Liste, ein Vorlagen-Dropdown zur Sendungsauswahl per Name) stehen in [Automatisierungen und Skripte](Automatisierungen-und-Skripte).
+
+## Kompakte Kanalübersicht
+
+```yaml
+type: glance
+title: waipu – Was läuft?
+entities:
+  - entity: sensor.ard_jetzt
+    name: ARD
+  - entity: sensor.zdf_jetzt
+    name: ZDF
+  - entity: sensor.rtl_jetzt
+    name: RTL
+  - entity: sensor.sat_1_jetzt
+    name: SAT.1
+```
+
+## Ein Sender komplett (jetzt / danach / Aufnahme-Button)
+
+```yaml
+type: grid
+columns: 1
+cards:
+  - type: tile
+    entity: sensor.ard_jetzt
+    name: ARD – jetzt
+    icon: mdi:television-classic
+  - type: tile
+    entity: sensor.ard_danach
+    name: ARD – danach
+    icon: mdi:skip-next
+  - type: tile
+    entity: button.ard_aktuelles_programm_aufnehmen
+    name: Jetzt aufnehmen
+    icon: mdi:record-rec
+```
+
+## Wiedergabe-Steuerung + Sender-Dropdown
+
+```yaml
+type: vertical-stack
+cards:
+  - type: media-control
+    entity: media_player.waipu_wiedergabe
+  - type: entities
+    entities:
+      - entity: select.waipu_wiedergabe_sender_wahlen
+```
+
+## Programmdetails mit FSK/Wiederholungs-Kennzeichnung
+
+Nutzt die `description`/`parental_guidance`/`rerun`-Attribute, dokumentiert in [Entities-Referenz](Entities-Referenz).
+
+```yaml
+type: markdown
+content: >-
+  ### {{ states('sensor.ard_jetzt') }}
+  {{ state_attr('sensor.ard_jetzt', 'description') or 'Keine Beschreibung verfügbar.' }}
+
+  **FSK:** {{ state_attr('sensor.ard_jetzt', 'parental_guidance') or 'unbekannt' }}
+  {% if state_attr('sensor.ard_jetzt', 'rerun') %}· *Wiederholung*{% endif %}
+```
+
+## Aufnahmen-Kalender + Zähler
+
+```yaml
+type: vertical-stack
+cards:
+  - type: calendar
+    entities:
+      - calendar.waipu_aufnahmen
+  - type: glance
+    entities:
+      - entity: sensor.waipu_aufnahmen_neue_aufnahmen
+      - entity: sensor.waipu_aufnahmen_aufnahmen_gesamt
+```
+
+Für eine flache "bereits aufgenommen"-Liste statt einer monatsweisen Kalenderansicht: siehe das Markdown-Karten-Beispiel in [Automatisierungen und Skripte](Automatisierungen-und-Skripte#dashboard-liste-der-bereits-aufgenommenen-sendungen).
+
+## Android-TV-Shortcuts als Button-Reihe
+
+Nur verfügbar, sobald eine Android-TV-remote-Entity konfiguriert ist, siehe [Installation und Einrichtung](Installation-und-Einrichtung).
+
+```yaml
+type: horizontal-stack
+cards:
+  - type: button
+    entity: button.waipu_wiedergabe_tv_offnen_android_tv
+    name: TV
+  - type: button
+    entity: button.waipu_wiedergabe_epg_offnen_android_tv
+    name: EPG
+  - type: button
+    entity: button.waipu_wiedergabe_aufnahmen_offnen_android_tv
+    name: Aufnahmen
+```
