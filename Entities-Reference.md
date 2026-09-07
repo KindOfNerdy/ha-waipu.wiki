@@ -85,9 +85,9 @@ The entity's own attributes (reflecting the same next/current recording as `even
 
 ### Two recording-count sensors
 
-- **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, episode_title, date, recording_id, series_id}]`, newest first. `recording_id` works with `waipu.delete_recording`, `series_id` (may be `None`) with `waipu.delete_serial_recording`.
+- **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, episode_title, date, status, recording_id, series_id}]`, newest first. `status` is one of `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — filter on it to build an "already recorded" list, see [Automations and Scripts](Automations-and-Scripts). `recording_id` works with `waipu.delete_recording`, `series_id` (may be `None`) with `waipu.delete_serial_recording`.
 - **Total recordings** — state: count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` list as above.
 
 ### Serial (series) recordings
 
-No dedicated entity — managed entirely through `waipu.create_serial_recording`/`waipu.delete_serial_recording`, see [Services Reference](Services-Reference). `waipu.create_serial_recording` (confirmed working live) takes a `program_id`, readable from `sensor.<station>_jetzt`/`_danach`'s `program_id` attribute (or omit it to use the currently airing program). `waipu.delete_serial_recording` (experimental, not yet tested live) needs the `series_id` of the running series — read it from either the same `sensor.<station>_jetzt`/`_danach` attribute, or from the recordings calendar's `series_id` attribute once a recording is actually running.
+No dedicated entity — managed entirely through `waipu.create_serial_recording`/`waipu.delete_serial_recording` (both confirmed working live), see [Services Reference](Services-Reference). `waipu.create_serial_recording` takes a `program_id`, readable from `sensor.<station>_jetzt`/`_danach`'s `program_id` attribute (or omit it to use the currently airing program). `waipu.delete_serial_recording` needs the `series_id` of the running series — read it from either the same `sensor.<station>_jetzt`/`_danach` attribute, or from the recordings calendar's or a recordings-sensor's `series_id` attribute once a recording is actually running.

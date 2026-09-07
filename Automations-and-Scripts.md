@@ -68,7 +68,7 @@ template:
 
 Add `select.ard_sendung_aufnehmen` to a dashboard as an entities/dropdown card, and every upcoming title on ARD becomes a one-click recording. Duplicate one per channel you want this for (or build a more generic version driven by an `input_select` of channels, if you want one picker for all of them) — a title that appears twice in the window resolves to whichever `program_id` comes first, which is rare enough in practice not to matter for most schedules.
 
-## Recording a whole series (experimental)
+## Recording a whole series
 
 `waipu.create_serial_recording` needs a `series_id`, which currently airing/upcoming programs already carry (see [Entities Reference](Entities-Reference)) — so the simplest version just points at whatever's on now:
 
@@ -107,7 +107,7 @@ script:
           delete_finished_recordings: "{{ also_delete_finished }}"
 ```
 
-Since this is unverified against a real response (see [Services Reference](Services-Reference)), treat both scripts as a starting point to adjust once you've actually tried them.
+Both services were originally reverse-engineered from waipu's web client without ever seeing a real response, but both have since been confirmed working live — see [Services Reference](Services-Reference).
 
 ## Notify when a new recording finishes
 
@@ -126,6 +126,26 @@ automation:
           message: >-
             Neue Aufnahme: {{ state_attr(trigger.entity_id, 'recordings')[0].title }}
 ```
+
+## Dashboard: list of already-recorded shows
+
+`sensor.waipu_aufnahmen_aufnahmen_gesamt`'s `recordings` attribute holds every recording regardless of status, newest first — filter it down to `FINISHED` for a flat "already recorded" list, e.g. with a Markdown card:
+
+```yaml
+type: markdown
+title: Already recorded
+content: >-
+  {% for r in state_attr('sensor.waipu_aufnahmen_aufnahmen_gesamt', 'recordings')
+     | selectattr('status', 'eq', 'FINISHED') | list %}
+  - **{{ r.title }}**{% if r.episode_title %} – {{ r.episode_title }}{% endif %} ({{ r.date }})
+  {% else %}
+  Nothing finished yet.
+  {% endfor %}
+```
+
+The recordings calendar (`calendar.waipu_aufnahmen`) lists every recording too, any status — a standard calendar card browsed to a past date shows the same thing without templating, just one month at a time instead of a flat list.
+
+**Jumping straight to the recordings screen on the TV itself:** on Android TV, `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` does exactly that (deep link `waipu://recordings`) — see [Entities Reference](Entities-Reference#android-tv-shortcut-buttons). Apple TV has no per-section deep link (same limitation as channel switching, see [Troubleshooting and Limitations](Troubleshooting-and-Limitations)) — `waipu.launch_on_apple_tv` only opens the app to wherever it last was.
 
 ## Jump to a channel from a script
 

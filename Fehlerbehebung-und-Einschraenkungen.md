@@ -9,7 +9,6 @@
 - **API-Änderungen.** waipu hat serverseitig schon mehrfach ältere App-Versionen blockiert. Liefert die Integration plötzlich nichts mehr (Sender, EPG oder Aufnahmen alle leer), zuerst nach einem Update dieser Integration schauen, bevor man etwas anderes vermutet.
 - **Cloud-DVR-Funktionen brauchen das passende Abo.** Aufnahme-Buttons/Sensoren/der Kalender erscheinen nur bei Perfect, Perfect Plus oder O2 TV L/XL — serverseitig am Abo-Namen erkannt, nicht lokal überschreibbar.
 - **Die Android-TV-App-Zustandserkennung kann nur eine Richtung erkennen.** `current_activity` (genutzt, um den Zustand des media_players/die Verfügbarkeit der Select-Entity abzuleiten, siehe [Entities-Referenz](Entities-Referenz)) zeigt nur, ob waipu die Vordergrund-App ist — nie welcher Sender.
-- **Serien-Aufnahme beenden ist unverifiziert.** `waipu.create_serial_recording` und `waipu.delete_serial_recording` wurden beide komplett anhand von Anfrage-Beispielen im Web-Client von waipu nachgebaut, ohne je eine echte Antwort gesehen zu haben. `create_serial_recording` wurde inzwischen live bestätigt — der Aufruf ließ die waipu-App die Aufnahmen der Serie sofort als laufend anzeigen. `delete_serial_recording` wurde noch nicht getestet; das Parsen der Antwort ist dort entsprechend defensiv gehalten und könnte Anpassungen brauchen. Siehe [Services-Referenz](Services-Referenz).
 
 ## Häufige Probleme
 

@@ -69,7 +69,7 @@ template:
 
 `select.ard_sendung_aufnehmen` als Entities-/Dropdown-Karte zu einem Dashboard hinzufügen, und jeder Vorschau-Titel auf ARD wird zur Ein-Klick-Aufnahme. Für jeden gewünschten Sender eins duplizieren (oder eine allgemeinere Version bauen, gesteuert über ein `input_select` mit Sendern, falls du einen Picker für alle willst) — ein Titel, der zweimal im Fenster auftaucht, löst zur jeweils ersten `program_id` auf, was in der Praxis selten genug vorkommt, um bei den meisten Programmen egal zu sein.
 
-## Eine ganze Serie aufnehmen (experimentell)
+## Eine ganze Serie aufnehmen
 
 `waipu.create_serial_recording` braucht eine `series_id`, die aktuell laufende/kommende Programme schon mitbringen (siehe [Entities-Referenz](Entities-Referenz)) — die einfachste Version zeigt also einfach auf das, was gerade läuft:
 
@@ -108,7 +108,7 @@ script:
           delete_finished_recordings: "{{ also_delete_finished }}"
 ```
 
-Da das unverifiziert gegen eine echte Antwort ist (siehe [Services-Referenz](Services-Referenz)), beide Skripte eher als Ausgangspunkt behandeln, den man anpasst, sobald man sie tatsächlich ausprobiert hat.
+Beide Services wurden ursprünglich per Reverse-Engineering aus dem Web-Client von waipu gebaut, ohne je eine echte Antwort gesehen zu haben — inzwischen sind aber beide live bestätigt funktionsfähig, siehe [Services-Referenz](Services-Referenz).
 
 ## Benachrichtigen, wenn eine neue Aufnahme fertig ist
 
@@ -127,6 +127,26 @@ automation:
           message: >-
             Neue Aufnahme: {{ state_attr(trigger.entity_id, 'recordings')[0].title }}
 ```
+
+## Dashboard: Liste der bereits aufgenommenen Sendungen
+
+Das `recordings`-Attribut von `sensor.waipu_aufnahmen_aufnahmen_gesamt` enthält jede Aufnahme unabhängig vom Status, neueste zuerst — auf `FINISHED` filtern ergibt eine flache "bereits aufgenommen"-Liste, z. B. mit einer Markdown-Karte:
+
+```yaml
+type: markdown
+title: Bereits aufgenommen
+content: >-
+  {% for r in state_attr('sensor.waipu_aufnahmen_aufnahmen_gesamt', 'recordings')
+     | selectattr('status', 'eq', 'FINISHED') | list %}
+  - **{{ r.title }}**{% if r.episode_title %} – {{ r.episode_title }}{% endif %} ({{ r.date }})
+  {% else %}
+  Noch keine abgeschlossene Aufnahme.
+  {% endfor %}
+```
+
+Der Aufnahme-Kalender (`calendar.waipu_aufnahmen`) listet ebenfalls jede Aufnahme, egal welchen Status — eine normale Kalenderkarte zeigt dasselbe ohne Vorlage, wenn man in ein vergangenes Datum blättert, nur eben einen Monat auf einmal statt als flache Liste.
+
+**Direkt zur Aufnahmen-Ansicht auf dem Fernseher springen:** Auf Android TV macht genau das `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` (Deep-Link `waipu://recordings`) — siehe [Entities-Referenz](Entities-Referenz#android-tv-shortcut-buttons). Apple TV hat keinen sektionsspezifischen Deep-Link (dieselbe Einschränkung wie beim Senderwechsel, siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)) — `waipu.launch_on_apple_tv` öffnet die App nur auf dem letzten Stand.
 
 ## Zu einem Sender springen, per Skript
 
