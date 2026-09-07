@@ -1,5 +1,11 @@
 # Automations and Scripts
 
+> Examples below use entity ids like `sensor.ard_jetzt` (reliable — always
+> `<station>_jetzt`/`_danach`) and, where a device-grouped entity is
+> needed (media_player, select, the recording sensors), a placeholder
+> marked `# passe an deine Entity-ID an` — check *Developer Tools → States*
+> for yours, see the note in [Entities Reference](Entities-Reference).
+
 ## Recording something later today (not just "now")
 
 `waipu.create_recording` accepts any `program_id`, not just whatever's currently airing — that's only the default when you omit it. The building block for anything further out is `sensor.<station>_danach`'s `upcoming` attribute, a list of `{program_id, title, start_time}` for everything in the already-fetched EPG window (up to 6h ahead) beyond the immediate next program.
@@ -108,7 +114,7 @@ automation:
   - alias: "waipu: neue Aufnahme fertig"
     trigger:
       - platform: state
-        entity_id: sensor.steuerung_neue_aufnahmen
+        entity_id: sensor.waipu_aufnahmesteuerung_neue_aufnahmen   # passe an deine Entity-ID an
     condition:
       - condition: template
         value_template: "{{ trigger.to_state.state | int > trigger.from_state.state | int }}"
@@ -116,7 +122,7 @@ automation:
       - service: notify.mobile_app_your_phone
         data:
           message: >-
-            Neue Aufnahme: {{ state_attr('sensor.steuerung_neue_aufnahmen', 'recordings')[0].title }}
+            Neue Aufnahme: {{ state_attr(trigger.entity_id, 'recordings')[0].title }}
 ```
 
 ## Jump to a channel from a script
@@ -134,9 +140,9 @@ script:
     sequence:
       - service: select.select_option
         target:
-          entity_id: select.steuerung_sender_wahlen
+          entity_id: select.waipu_steuerung_sender_wahlen   # passe an deine Entity-ID an
         data:
           option: "{{ channel }}"
 ```
 
-`media_player.select_source` on `media_player.waipu_tv_wiedergabe` works the same way and takes the same channel names — pick whichever entity your dashboard already uses.
+`media_player.select_source` on the media_player entity works the same way and takes the same channel names — pick whichever entity your dashboard already uses.

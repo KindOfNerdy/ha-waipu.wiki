@@ -1,5 +1,11 @@
 # Entities Reference
 
+> Exact entity ids below are illustrative, not guaranteed — they depend on
+> your setup history (renaming a device doesn't rename entity ids already
+> created against it). Check *Developer Tools → States* for yours; the
+> per-channel ones (`sensor.<station>_jetzt` etc.) are reliable since
+> `<station>` is always the waipu station id.
+
 ## Device: waipu Senderübersicht
 
 One set per channel in *Visible channels* (or your live favorites, in *Favorites only* mode).
@@ -29,15 +35,15 @@ Same shape as `_jetzt`, for the next program, plus:
 |---|---|
 | `upcoming` | List of `{program_id, title, start_time}` for everything further out in the already-fetched EPG window (up to 6h ahead), beyond just this one program. `program_id` here can be passed straight into `waipu.create_recording` — see [Automations and Scripts](Automations-and-Scripts). |
 
-### `button.<station>_aktuelles_programm_aufnehmen`
+### The per-channel recording button
 
 Schedules a cloud recording of whatever's airing right now on this channel. Only created for DVR-enabled subscriptions; unavailable if nothing's currently airing or the program is `recording_forbidden`.
 
 ## Device: waipu Steuerung
 
-The shared control surface — one of these per config entry, regardless of how many channels you've selected.
+TV playback control — one set per config entry, regardless of how many channels you've selected.
 
-### `media_player.waipu_tv_wiedergabe`
+### The media_player entity
 
 Not a real player — waipu streams are Widevine-DRM-protected, so HA can't play them. This is a *control surface* that proxies actions to whichever TV is configured.
 
@@ -49,17 +55,13 @@ Not a real player — waipu streams are Widevine-DRM-protected, so HA can't play
 
 Attributes: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (of whatever's presumed to be showing), `target_apple_tv`/`target_android_tv` (whichever is configured).
 
-### `select.steuerung_sender_wahlen`
+### The channel select entity
 
-A plain channel dropdown, independent of "controls the whole TV" — useful if your dashboard already uses the TV's own native media_player for turn on/off, volume, and other apps like Netflix, and you just want a lightweight way to jump to a waipu channel alongside it. Shares the "currently tuned channel" state with `media_player.waipu_tv_wiedergabe` — either entity changing it updates both, including the Android TV "switched to a different app" clearing described above.
+A plain channel dropdown, independent of "controls the whole TV" — useful if your dashboard already uses the TV's own native media_player for turn on/off, volume, and other apps like Netflix, and you just want a lightweight way to jump to a waipu channel alongside it. Shares the "currently tuned channel" state with the media_player entity above — either one changing it updates both, including the Android TV "switched to a different app" clearing described above.
 
 ### Android TV shortcut buttons
 
-Only created once an **Android TV remote entity** is configured:
-
-- `button.steuerung_tv_offnen_android_tv` — jump to the app's live-TV view (`waipu://tv`)
-- `button.steuerung_epg_offnen_android_tv` — jump to the EPG (`waipu://epg`)
-- `button.steuerung_aufnahmen_offnen_android_tv` — jump to recordings (`waipu://recordings`)
+Only created once an **Android TV remote entity** is configured — three buttons that jump to the app's live-TV view (`waipu://tv`), the EPG (`waipu://epg`), and recordings (`waipu://recordings`).
 
 Handy for a dashboard that flips between sections at a tap, without waiting for anything to finish loading in between — none of these are per-channel deep links.
 
@@ -67,7 +69,7 @@ Handy for a dashboard that flips between sections at a tap, without waiting for 
 
 Recording management — split out from "waipu Steuerung" (which is TV playback control only) since it's a distinct concern. All entities here require a DVR-enabled subscription.
 
-### `calendar.waipu_tv_aufnahmen`
+### The recordings calendar
 
 Every scheduled / ongoing / finished cloud recording as a HA calendar.
 
@@ -77,13 +79,10 @@ The entity's own attributes (reflecting the same next/current recording as `even
 
 `recording_id`, `program_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
 
-### `sensor.steuerung_neue_aufnahmen`
+### Two recording-count sensors
 
-State: count of unwatched recordings. Attribute `recordings`: `[{title, date}]`, newest first.
-
-### `sensor.steuerung_aufnahmen_gesamt`
-
-State: total recording count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` list as above.
+- **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, date}]`, newest first.
+- **Total recordings** — state: count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` list as above.
 
 ### Serial (series) recordings
 

@@ -14,7 +14,7 @@ waipu exposes no public channel-level deep link on Android TV — the app can on
 
 ## Mechanism 2: relative step via `media_player`
 
-`media_player.waipu_tv_wiedergabe`'s next-track/previous-track (skip) buttons step the channel by one, via D-pad navigation (`KEYCODE_DPAD_RIGHT`/`KEYCODE_DPAD_LEFT`).
+The [media_player entity](Entities-Reference)'s next-track/previous-track (skip) buttons step the channel by one, via D-pad navigation (`KEYCODE_DPAD_RIGHT`/`KEYCODE_DPAD_LEFT`).
 
 This was **not** the first thing tried — the dedicated `CHANNEL_UP`/`CHANNEL_DOWN` Android keycodes exist and are what a real TV's own tuner input responds to, but the waipu app itself ignores them entirely. Only D-pad navigation actually moves the on-screen selection, confirmed by testing both live via Developer Tools → Actions → `remote.send_command`.
 
