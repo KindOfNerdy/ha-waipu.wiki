@@ -36,7 +36,7 @@ Gleiche Form wie `_jetzt`, für das nächste Programm, plus:
 
 | Attribut | Hinweise |
 |---|---|
-| `upcoming` | Liste aus `{program_id, title, episode_title, start_time, series_id}` für alles, was weiter draußen im bereits geholten EPG-Fenster liegt (bis zu 6h im Voraus), über dieses eine Programm hinaus (`episode_title`/`series_id` sind `None`, wenn nicht zutreffend). `program_id` hier kann direkt in `waipu.create_recording` genutzt werden, `series_id` in `waipu.create_serial_recording` — siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). |
+| `upcoming` | Liste aus `{program_id, title, episode_title, start_time, series_id}` für alles, was weiter draußen im bereits geholten EPG-Fenster liegt, über dieses eine Programm hinaus (`episode_title`/`series_id` sind `None`, wenn nicht zutreffend). Das Fenster deckt alles ab, was im aktuellen lokalen Tag noch übrig ist — der Coordinator holt bis lokal Mitternacht, dank Slot-Caching ohne nennenswert mehr Requests (siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen) für den Trade-off). `program_id` hier kann direkt in `waipu.create_recording` genutzt werden, `series_id` in `waipu.create_serial_recording` — siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). |
 
 ### Der sender-spezifische Aufnahme-Button
 

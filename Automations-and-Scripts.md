@@ -10,7 +10,7 @@
 
 ## Recording something later today (not just "now")
 
-`waipu.create_recording` accepts any `program_id`, not just whatever's currently airing — that's only the default when you omit it. The building block for anything further out is `sensor.<station>_danach`'s `upcoming` attribute, a list of `{program_id, title, episode_title, start_time, series_id}` for everything in the already-fetched EPG window (up to 6h ahead) beyond the immediate next program.
+`waipu.create_recording` accepts any `program_id`, not just whatever's currently airing — that's only the default when you omit it. The building block for anything further out is `sensor.<station>_danach`'s `upcoming` attribute, a list of `{program_id, title, episode_title, start_time, series_id}` for everything left in the already-fetched EPG window — the coordinator fetches through the end of the current local day, so this covers everything airing later today — beyond the immediate next program.
 
 **Script: record the Nth upcoming program on a channel**
 
