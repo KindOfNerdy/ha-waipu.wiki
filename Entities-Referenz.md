@@ -80,7 +80,9 @@ Die Event-Beschreibung beginnt mit dem Episodentitel und dem echten Sendungstext
 
 Die eigenen Attribute der Entity (spiegeln dieselbe nächste/aktuelle Aufnahme wie `event`, da HA-Kalender-Entities nur die Zustands-Attribute eines Events liefern) enthalten dieselben Fakten als saubere Einzelfelder statt nur der Freitext-Beschreibung:
 
-`recording_id`, `program_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
+`recording_id`, `program_id`, `series_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
+
+`series_id` ist `None`, solange die nächste/aktuelle Aufnahme nicht Teil einer Serie ist — genau das braucht `waipu.delete_serial_recording`, siehe unten.
 
 ### Zwei Aufnahme-Zähler-Sensoren
 
@@ -89,4 +91,4 @@ Die eigenen Attribute der Entity (spiegeln dieselbe nächste/aktuelle Aufnahme w
 
 ### Serien-Aufnahmen
 
-Keine eigene Entity — komplett über `waipu.create_serial_recording`/`waipu.delete_serial_recording` gesteuert, anhand des `series_id`-Attributs eines Programms (siehe `sensor.<sender>_jetzt` oben). **Experimentell**, siehe [Services-Referenz](Services-Referenz).
+Keine eigene Entity — komplett über `waipu.create_serial_recording`/`waipu.delete_serial_recording` gesteuert, siehe [Services-Referenz](Services-Referenz). `waipu.create_serial_recording` (live bestätigt funktionsfähig) braucht eine `program_id`, auslesbar aus dem `program_id`-Attribut von `sensor.<sender>_jetzt`/`_danach` (oder weglassen, um das gerade laufende Programm zu nutzen). `waipu.delete_serial_recording` (experimentell, noch nicht live getestet) braucht die `series_id` der laufenden Serie — entweder aus demselben `sensor.<sender>_jetzt`/`_danach`-Attribut auslesen, oder sobald eine Aufnahme läuft aus dem `series_id`-Attribut des Aufnahme-Kalenders.

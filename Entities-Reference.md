@@ -79,7 +79,9 @@ Event description leads with the episode title and the program's actual text (fe
 
 The entity's own attributes (reflecting the same next/current recording as `event`, since HA calendar entities only expose one event's worth of state attributes) carry the same facts as clean separate fields instead of only the freetext description:
 
-`recording_id`, `program_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
+`recording_id`, `program_id`, `series_id`, `station_id`, `station_display`, `status`, `episode_title`, `season`, `episode`, `genre`, `position_percentage`, `fully_watched`, `partially_watched`, `is_new`, `description`, `parental_guidance`, `rerun`.
+
+`series_id` is `None` unless the next/current recording is part of a series — it's what `waipu.delete_serial_recording` needs, see below.
 
 ### Two recording-count sensors
 
@@ -88,4 +90,4 @@ The entity's own attributes (reflecting the same next/current recording as `even
 
 ### Serial (series) recordings
 
-No dedicated entity — managed entirely through `waipu.create_serial_recording`/`waipu.delete_serial_recording`, keyed by a program's `series_id` attribute (see `sensor.<station>_jetzt` above). **Experimental**, see [Services Reference](Services-Reference).
+No dedicated entity — managed entirely through `waipu.create_serial_recording`/`waipu.delete_serial_recording`, see [Services Reference](Services-Reference). `waipu.create_serial_recording` (confirmed working live) takes a `program_id`, readable from `sensor.<station>_jetzt`/`_danach`'s `program_id` attribute (or omit it to use the currently airing program). `waipu.delete_serial_recording` (experimental, not yet tested live) needs the `series_id` of the running series — read it from either the same `sensor.<station>_jetzt`/`_danach` attribute, or from the recordings calendar's `series_id` attribute once a recording is actually running.
