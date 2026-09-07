@@ -2,7 +2,7 @@
 
 🇬🇧 [English](Services-Reference)
 
-Alle sieben Services leben unter der `waipu`-Domain.
+Alle acht Services leben unter der `waipu`-Domain.
 
 ## `waipu.create_recording`
 
@@ -11,11 +11,26 @@ Plant eine Cloud-Aufnahme. Braucht ein DVR-fähiges Abo (Perfect / Perfect Plus 
 ```yaml
 service: waipu.create_recording
 data:
-  station_id: ard          # erforderlich — waipu-Sender-ID, kleingeschrieben
+  station_id: ard          # optional — Standard: der Sender, den diese Integration
+                            # gerade eingestellt hat (media_player/select); dafür muss
+                            # vorher tatsächlich ein Sender darüber gewählt worden sein
   program_id: "67ad0d26-…" # optional, UUID — Standard: aktuell laufendes Programm auf diesem Sender
 ```
 
 Nicht auf das aktuell laufende Programm beschränkt — jede bekannte `program_id` funktioniert, z. B. eine aus dem `upcoming`-Attribut von `sensor.<sender>_danach`. Siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte).
+
+## `waipu.stop_recording`
+
+Stoppt eine gerade laufende (Status `RECORDING`) Aufnahme vorzeitig — was bis dahin aufgenommen wurde, bleibt als kürzere abgeschlossene Aufnahme erhalten, anders als `delete_recording`, das komplett löscht.
+
+```yaml
+service: waipu.stop_recording
+data:
+  recording_id: "1206434822"   # optional — Standard: laufende Aufnahme auf dem Sender,
+                                # den diese Integration gerade eingestellt hat
+```
+
+Kombiniert mit `create_recording` (beide Aufrufe ganz ohne Daten) ist das der komplette "spontan nur ein paar Minuten von dem, was gerade läuft, mitschneiden"-Workflow — keine ID-Suche für beide Schritte nötig, solange der Sender über diese Integration eingestellt wurde (media_player/select). Siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte) für ein durchgespieltes Beispiel.
 
 ## `waipu.delete_recording`
 
@@ -27,9 +42,7 @@ data:
 
 ## `waipu.create_serial_recording`
 
-**Experimentell.** Nimmt künftig jede Folge der Serie auf, nicht nur die angegebene Ausstrahlung — nutzt eine separate waipu-API (`recording-scheduler.waipu.tv`), im Web-Client gefunden, getrennt vom regulären Recordings-Endpunkt oben. Braucht ein DVR-fähiges Abo, und dass das Programm tatsächlich eine `series_id` hat (eine Einzelausstrahlung hat keine).
-
-Nur die *Anfrage*-Form wurde beobachtet (im eigenen Code des waipu-Web-Clients) — eine echte Antwort wurde nie gesehen, das ist also noch nicht gegen eine echte Serie bestätigt. Falls es sich nicht wie beschrieben verhält, liegt's daran.
+Nimmt künftig jede Folge der Serie auf, nicht nur die angegebene Ausstrahlung — nutzt eine separate waipu-API (`recording-scheduler.waipu.tv`), im Web-Client gefunden, getrennt vom regulären Recordings-Endpunkt oben. Braucht ein DVR-fähiges Abo, und dass das Programm tatsächlich eine `series_id` hat (eine Einzelausstrahlung hat keine). Live bestätigt funktionsfähig.
 
 ```yaml
 service: waipu.create_serial_recording
@@ -40,7 +53,7 @@ data:
 
 ## `waipu.delete_serial_recording`
 
-**Experimentell**, gleicher Vorbehalt wie oben. Beendet eine Serien-Aufnahme-Regel — künftige Folgen werden immer gestoppt; bereits fertige oder gerade laufende Folgen werden nur gelöscht, wenn explizit angefordert.
+Beendet eine Serien-Aufnahme-Regel — künftige Folgen werden immer gestoppt; bereits fertige oder gerade laufende Folgen werden nur gelöscht, wenn explizit angefordert. Live bestätigt funktionsfähig.
 
 ```yaml
 service: waipu.delete_serial_recording
@@ -70,7 +83,7 @@ service: waipu.launch_on_android_tv
 
 ## `waipu.switch_channel_on_android_tv`
 
-**Experimentell.** Wechselt auf einen *exakten* Sender, indem dessen Position auf dem Bildschirm als Zifferntasten-Eingabe gesendet wird — wie über den Zifferblock einer physischen Fernbedienung.
+Wechselt auf einen *exakten* Sender, indem dessen Position auf dem Bildschirm als Zifferntasten-Eingabe gesendet wird — wie über den Zifferblock einer physischen Fernbedienung. Live bestätigt funktionsfähig; als Best-Effort behandeln, nicht als Garantie, siehe der Vorbehalt unten.
 
 ```yaml
 service: waipu.switch_channel_on_android_tv

@@ -9,6 +9,37 @@
 > *Entwicklerwerkzeuge → Zustände* nachschauen, siehe den Hinweis in
 > [Entities-Referenz](Entities-Referenz).
 
+## Einen kurzen, spontanen Ausschnitt aufnehmen
+
+`waipu.create_recording` und `waipu.stop_recording` funktionieren beide **ganz ohne Daten** — beide fallen automatisch auf den Sender zurück, den diese Integration gerade eingestellt hat (`media_player`/die Select-Entity). Wirklich ohne jede ID-Suche: Sender wählen, aufnehmen antippen, ein paar Minuten später stoppen antippen, fertig.
+
+```yaml
+script:
+  waipu_record_clip:
+    alias: "waipu: kurzen Ausschnitt aufnehmen"
+    sequence:
+      - service: waipu.create_recording
+      - delay:
+          minutes: 5
+      - service: waipu.stop_recording
+```
+
+Oder in zwei getrennte Skripte/Buttons aufgeteilt, falls du den Stopp lieber manuell auslösen willst statt mit fixem Timer:
+
+```yaml
+script:
+  waipu_clip_start:
+    alias: "waipu: Mitschnitt starten"
+    sequence:
+      - service: waipu.create_recording
+  waipu_clip_stop:
+    alias: "waipu: Mitschnitt stoppen"
+    sequence:
+      - service: waipu.stop_recording
+```
+
+Beide Services akzeptieren weiterhin ganz normal explizites `station_id`/`recording_id`, falls übergeben — das hier ist nur eine optionale Abkürzung für "das, was gerade läuft". Setzt voraus, dass der Sender tatsächlich *über diese Integration* gewählt wurde (media_player `select_source` oder die Select-Entity) — ein Senderwechsel auf anderem Weg (die eigene Fernbedienung des Fernsehers) ist für uns nicht sichtbar, siehe [Entities-Referenz](Entities-Referenz).
+
 ## Eine Sendung für später am Tag aufnehmen (nicht nur "jetzt")
 
 `waipu.create_recording` akzeptiert jede `program_id`, nicht nur die aktuell laufende — die ist nur der Standard, wenn man sie weglässt. Der Baustein für alles, was weiter draußen liegt, ist das `upcoming`-Attribut von `sensor.<sender>_danach`, eine Liste aus `{program_id, title, episode_title, start_time, series_id}` für alles im bereits geholten EPG-Fenster (bis zu 6h im Voraus) über das direkt nächste Programm hinaus.

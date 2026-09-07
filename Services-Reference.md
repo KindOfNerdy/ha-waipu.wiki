@@ -2,7 +2,7 @@
 
 🇩🇪 [Deutsch](Services-Referenz)
 
-All seven services live under the `waipu` domain.
+All eight services live under the `waipu` domain.
 
 ## `waipu.create_recording`
 
@@ -11,11 +11,26 @@ Schedules a cloud recording. Requires a DVR-enabled subscription (Perfect / Perf
 ```yaml
 service: waipu.create_recording
 data:
-  station_id: ard          # required — lower-case waipu station id
+  station_id: ard          # optional — defaults to the channel this integration
+                            # currently has tuned (media_player/select); requires
+                            # a channel to have actually been selected that way
   program_id: "67ad0d26-…" # optional UUID — defaults to whatever's currently airing on that station
 ```
 
 Not limited to the currently airing program — any known `program_id` works, e.g. one taken from a `sensor.<station>_danach`'s `upcoming` attribute. See [Automations and Scripts](Automations-and-Scripts).
+
+## `waipu.stop_recording`
+
+Stops an actively-recording (status `RECORDING`) recording early — what's been captured so far is kept as a shorter `FINISHED` recording, unlike `delete_recording` which discards it entirely.
+
+```yaml
+service: waipu.stop_recording
+data:
+  recording_id: "1206434822"   # optional — defaults to the running recording
+                                # on the channel this integration currently has tuned
+```
+
+Combined with `create_recording` (both calls with no data at all), this is the whole "spontaneously record just a few minutes of whatever's on right now" workflow — no id lookups needed for either step, as long as the channel was tuned to via this integration (media_player/select). See [Automations and Scripts](Automations-and-Scripts) for a worked example.
 
 ## `waipu.delete_recording`
 
@@ -27,9 +42,7 @@ data:
 
 ## `waipu.create_serial_recording`
 
-**Experimental.** Records every future episode of a series, not just the given airing — uses a separate waipu API (`recording-scheduler.waipu.tv`) discovered in the web client, distinct from the regular recordings endpoint above. Requires a DVR-enabled subscription, and that the program actually has a `series_id` (a one-off broadcast doesn't).
-
-Only the *request* shapes were ever observed (in the waipu web client's own code) — no real response was seen, so this hasn't been confirmed against a live series yet. If it doesn't behave as described, that's why.
+Records every future episode of a series, not just the given airing — uses a separate waipu API (`recording-scheduler.waipu.tv`) discovered in the web client, distinct from the regular recordings endpoint above. Requires a DVR-enabled subscription, and that the program actually has a `series_id` (a one-off broadcast doesn't). Confirmed working live.
 
 ```yaml
 service: waipu.create_serial_recording
@@ -40,7 +53,7 @@ data:
 
 ## `waipu.delete_serial_recording`
 
-**Experimental**, same caveat as above. Stops a series recording rule — future episodes are always cancelled; already-finished or currently-recording episodes are only deleted if you ask for it.
+Stops a series recording rule — future episodes are always cancelled; already-finished or currently-recording episodes are only deleted if you ask for it. Confirmed working live.
 
 ```yaml
 service: waipu.delete_serial_recording
@@ -70,7 +83,7 @@ service: waipu.launch_on_android_tv
 
 ## `waipu.switch_channel_on_android_tv`
 
-**Experimental.** Switches to an *exact* channel by sending its on-screen position as number-key presses — like using a physical remote's number pad.
+Switches to an *exact* channel by sending its on-screen position as number-key presses — like using a physical remote's number pad. Confirmed working; treat as best-effort rather than guaranteed, see the caveat below.
 
 ```yaml
 service: waipu.switch_channel_on_android_tv

@@ -8,6 +8,37 @@
 > marked `# passe an deine Entity-ID an` — check *Developer Tools → States*
 > for yours, see the note in [Entities Reference](Entities-Reference).
 
+## Recording a quick, spontaneous clip
+
+`waipu.create_recording` and `waipu.stop_recording` both work with **no data at all** — each defaults to whatever channel this integration currently has tuned (`media_player`/the select entity), so this is genuinely zero-lookup: tune to a channel, hit record, hit stop again a few minutes later, done.
+
+```yaml
+script:
+  waipu_record_clip:
+    alias: "waipu: kurzen Ausschnitt aufnehmen"
+    sequence:
+      - service: waipu.create_recording
+      - delay:
+          minutes: 5
+      - service: waipu.stop_recording
+```
+
+Or split into two separate scripts/buttons if you'd rather trigger the stop manually instead of on a fixed timer:
+
+```yaml
+script:
+  waipu_clip_start:
+    alias: "waipu: Mitschnitt starten"
+    sequence:
+      - service: waipu.create_recording
+  waipu_clip_stop:
+    alias: "waipu: Mitschnitt stoppen"
+    sequence:
+      - service: waipu.stop_recording
+```
+
+Both services fall back to the ordinary explicit `station_id`/`recording_id` if you pass them — this is purely an optional shortcut for whatever's currently on. Requires the channel to actually have been selected *through* this integration (media_player `select_source` or the select entity) — switching channels some other way (the TV's own remote) isn't visible to us, see [Entities Reference](Entities-Reference).
+
 ## Recording something later today (not just "now")
 
 `waipu.create_recording` accepts any `program_id`, not just whatever's currently airing — that's only the default when you omit it. The building block for anything further out is `sensor.<station>_danach`'s `upcoming` attribute, a list of `{program_id, title, episode_title, start_time, series_id}` for everything in the already-fetched EPG window (up to 6h ahead) beyond the immediate next program.
