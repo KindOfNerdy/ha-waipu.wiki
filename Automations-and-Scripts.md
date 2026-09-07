@@ -114,7 +114,7 @@ automation:
   - alias: "waipu: neue Aufnahme fertig"
     trigger:
       - platform: state
-        entity_id: sensor.waipu_aufnahmesteuerung_neue_aufnahmen   # passe an deine Entity-ID an
+        entity_id: sensor.waipu_aufnahmen_neue_aufnahmen   # passe an deine Entity-ID an
     condition:
       - condition: template
         value_template: "{{ trigger.to_state.state | int > trigger.from_state.state | int }}"
@@ -140,7 +140,7 @@ script:
     sequence:
       - service: select.select_option
         target:
-          entity_id: select.waipu_steuerung_sender_wahlen   # passe an deine Entity-ID an
+          entity_id: select.waipu_wiedergabe_sender_wahlen   # passe an deine Entity-ID an
         data:
           option: "{{ channel }}"
 ```

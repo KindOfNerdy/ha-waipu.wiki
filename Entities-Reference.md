@@ -39,7 +39,7 @@ Same shape as `_jetzt`, for the next program, plus:
 
 Schedules a cloud recording of whatever's airing right now on this channel. Only created for DVR-enabled subscriptions; unavailable if nothing's currently airing or the program is `recording_forbidden`.
 
-## Device: waipu Steuerung
+## Device: waipu Wiedergabe
 
 TV playback control — one set per config entry, regardless of how many channels you've selected.
 
@@ -65,9 +65,9 @@ Only created once an **Android TV remote entity** is configured — three button
 
 Handy for a dashboard that flips between sections at a tap, without waiting for anything to finish loading in between — none of these are per-channel deep links.
 
-## Device: waipu Aufnahmesteuerung
+## Device: waipu Aufnahmen
 
-Recording management — split out from "waipu Steuerung" (which is TV playback control only) since it's a distinct concern. All entities here require a DVR-enabled subscription.
+Recording management — split out from "waipu Wiedergabe" (which is TV playback control only) since it's a distinct concern. All entities here require a DVR-enabled subscription.
 
 ### The recordings calendar
 
