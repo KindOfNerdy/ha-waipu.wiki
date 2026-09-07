@@ -1,8 +1,8 @@
-# Android TV Channel Switching (Experimental)
+# Android TV Channel Switching
 
 🇩🇪 [Deutsch](Android-TV-Senderwechsel)
 
-waipu exposes no public channel-level deep link on Android TV — the app can only be *opened*, not told which channel to show. Both mechanisms below work around that by remote-controlling the app like a physical remote would, which is why both are experimental: they depend on the app's on-screen state matching what this integration assumes.
+waipu exposes no public channel-level deep link on Android TV — the app can only be *opened*, not told which channel to show. Both mechanisms below work around that by remote-controlling the app like a physical remote would, and both are confirmed working — but both depend on the app's on-screen state matching what this integration assumes, so treat them as best-effort rather than a guaranteed channel changer.
 
 ## Mechanism 1: exact switch via number keys
 

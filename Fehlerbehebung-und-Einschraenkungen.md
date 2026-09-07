@@ -4,7 +4,7 @@
 
 ## Bekannte Einschränkungen
 
-- **Kein sender-spezifischer Deep-Link.** Weder die waipu-tvOS- noch die waipu-Android-TV-App bieten einen öffentlichen Deep-Link zum Senderwechsel. Der App-Start (über `select_source`, `play_media`, oder die Launch-Services) öffnet immer das, was die App selbst zuletzt gezeigt hat. Android TV hat zwei experimentelle Workarounds — siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel) — Apple TV keinen; der Sender muss nach dem Start manuell gewählt werden.
+- **Kein sender-spezifischer Deep-Link.** Weder die waipu-tvOS- noch die waipu-Android-TV-App bieten einen öffentlichen Deep-Link zum Senderwechsel. Der App-Start (über `select_source`, `play_media`, oder die Launch-Services) öffnet immer das, was die App selbst zuletzt gezeigt hat. Android TV hat zwei funktionierende (aber Best-Effort-)Workarounds — siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel) — Apple TV keinen; der Sender muss nach dem Start manuell gewählt werden.
 - **Keine 2FA.** waipu unterstützt aktuell nur reinen Passwort-Login. Sollte 2FA für dein Konto irgendwann aktiviert werden, funktioniert der Login-Ablauf nicht mehr, bis diese Integration entsprechend überarbeitet wird.
 - **API-Änderungen.** waipu hat serverseitig schon mehrfach ältere App-Versionen blockiert. Liefert die Integration plötzlich nichts mehr (Sender, EPG oder Aufnahmen alle leer), zuerst nach einem Update dieser Integration schauen, bevor man etwas anderes vermutet.
 - **Cloud-DVR-Funktionen brauchen das passende Abo.** Aufnahme-Buttons/Sensoren/der Kalender erscheinen nur bei Perfect, Perfect Plus oder O2 TV L/XL — serverseitig am Abo-Namen erkannt, nicht lokal überschreibbar.

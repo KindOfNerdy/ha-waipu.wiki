@@ -1,8 +1,8 @@
-# Android-TV-Senderwechsel (experimentell)
+# Android-TV-Senderwechsel
 
 🇬🇧 [English](Android-TV-Channel-Switching)
 
-waipu bietet auf Android TV keinen öffentlichen sender-spezifischen Deep-Link — die App kann nur *geöffnet*, ihr aber nicht gesagt werden, welchen Sender sie zeigen soll. Beide Mechanismen unten umgehen das, indem sie die App wie eine physische Fernbedienung fernsteuern — deshalb sind beide experimentell: sie hängen davon ab, dass der Bildschirm-Zustand der App zu dem passt, was diese Integration annimmt.
+waipu bietet auf Android TV keinen öffentlichen sender-spezifischen Deep-Link — die App kann nur *geöffnet*, ihr aber nicht gesagt werden, welchen Sender sie zeigen soll. Beide Mechanismen unten umgehen das, indem sie die App wie eine physische Fernbedienung fernsteuern, und beide sind live bestätigt funktionsfähig — hängen aber davon ab, dass der Bildschirm-Zustand der App zu dem passt, was diese Integration annimmt, also als Best-Effort behandeln, nicht als garantierten Senderwechsler.
 
 ## Mechanismus 1: exakter Wechsel über Zifferntasten
 

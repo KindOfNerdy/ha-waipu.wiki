@@ -4,7 +4,7 @@
 
 ## Known limitations
 
-- **No per-channel deep linking.** Neither the waipu tvOS nor the waipu Android TV app expose a public deep link to switch channels. App launch (via `select_source`, `play_media`, or the launch services) always opens to whatever the app itself was last showing. Android TV has two experimental workarounds — see [Android TV Channel Switching](Android-TV-Channel-Switching) — Apple TV has none; the channel has to be picked manually after launch.
+- **No per-channel deep linking.** Neither the waipu tvOS nor the waipu Android TV app expose a public deep link to switch channels. App launch (via `select_source`, `play_media`, or the launch services) always opens to whatever the app itself was last showing. Android TV has two working (but best-effort) workarounds — see [Android TV Channel Switching](Android-TV-Channel-Switching) — Apple TV has none; the channel has to be picked manually after launch.
 - **No 2FA.** waipu only supports plain password login today. If 2FA is ever enabled on your account, the login flow will stop working until this integration is reworked to support it.
 - **API breakage.** waipu has blocked older app versions server-side more than once. If the integration suddenly returns nothing (stations, EPG, or recordings all empty), check for an update to this integration before assuming something else is wrong.
 - **Cloud DVR features need the right subscription.** Recording buttons/sensors/the calendar only appear for Perfect, Perfect Plus, or O2 TV L/XL — detected from your subscription's name server-side, not something you can override locally.
