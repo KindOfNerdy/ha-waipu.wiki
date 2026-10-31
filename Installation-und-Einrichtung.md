@@ -4,9 +4,15 @@
 
 ## Installation
 
-**HACS (empfohlen)**
+Benötigt Home Assistant 2025.8.0 oder neuer.
 
-Über den Ein-Klick-Badge im [README](https://github.com/KindOfNerdy/ha-waipu#readme), oder manuell hinzufügen: HACS → Drei-Punkte-Menü → *Benutzerdefinierte Repositories* → `https://github.com/KindOfNerdy/ha-waipu`, Kategorie *Integration*.
+**Marketplace / HACS (empfohlen)**
+
+Über den Ein-Klick-Badge im [README](https://github.com/KindOfNerdy/ha-waipu#readme). Er öffnet das Repository im Marketplace (ab Home Assistant 2026.11) bzw. in HACS (ältere Versionen) und bietet an, es hinzuzufügen.
+
+Oder manuell mit der URL `https://github.com/KindOfNerdy/ha-waipu`, Kategorie *Integration*:
+- Ab Home Assistant 2026.11: *Einstellungen* → *Marketplace* → *Add from link*
+- Ältere Versionen: HACS → Drei-Punkte-Menü → *Benutzerdefinierte Repositories*
 
 **Manuell**
 
@@ -14,7 +20,7 @@
 
 ## Integration hinzufügen
 
-*Einstellungen* → *Geräte & Dienste* → *Integration hinzufügen* → **waipu.tv**, dann waipu-E-Mail + Passwort. Wird nur zum Login genutzt — erscheint nirgends in der UI; der Konfigurationseintrag wird nach dem Abo-Namen benannt, sobald der bekannt ist (z. B. "Perfect Plus"), nicht nach deiner E-Mail.
+*Einstellungen* → *Geräte & Dienste* → *Integration hinzufügen* → **waipu.tv** (oder der zweite Badge im README), dann waipu-E-Mail + Passwort. Wird nur zum Login genutzt — erscheint nirgends in der UI; der Konfigurationseintrag wird nach dem Abo-Namen benannt, sobald der bekannt ist (z. B. "Perfect Plus"), nicht nach deiner E-Mail.
 
 2FA wird nicht unterstützt — siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen).
 

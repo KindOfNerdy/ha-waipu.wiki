@@ -6,7 +6,7 @@ Inoffizielle Home-Assistant-Integration für [waipu.tv](https://www.waipu.tv/). 
 
 ## Seiten
 
-- **[Installation und Einrichtung](Installation-und-Einrichtung)** — HACS-Installation, der Login-Ablauf, und jede Option in *Konfigurieren* erklärt (Apple TV, Android TV, sichtbare Sender, ...).
+- **[Installation und Einrichtung](Installation-und-Einrichtung)** — Marketplace-/HACS-Installation, der Login-Ablauf, und jede Option in *Konfigurieren* erklärt (Apple TV, Android TV, sichtbare Sender, ...).
 - **[Entities-Referenz](Entities-Referenz)** — jede Entity, die diese Integration anlegt, nach Gerät gruppiert, mit allen Attributen.
 - **[Services-Referenz](Services-Referenz)** — alle acht `waipu.*`-Services mit Beispiel-Aufrufen.
 - **[Android-TV-Senderwechsel](Android-TV-Senderwechsel)** — wie die beiden Umschalt-Mechanismen tatsächlich funktionieren, und welche eine Einstellung zur App passen muss, sonst wird der falsche Sender gewählt.

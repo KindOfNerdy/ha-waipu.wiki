@@ -4,9 +4,15 @@
 
 ## Install
 
-**HACS (recommended)**
+Requires Home Assistant 2025.8.0 or newer.
 
-Use the one-click badge in the [README](https://github.com/KindOfNerdy/ha-waipu#readme), or add manually: HACS → three-dot menu → *Custom repositories* → `https://github.com/KindOfNerdy/ha-waipu`, category *Integration*.
+**Marketplace / HACS (recommended)**
+
+Use the one-click badge in the [README](https://github.com/KindOfNerdy/ha-waipu#readme). It opens the repository in the Marketplace (Home Assistant 2026.11 and newer) or in HACS (older versions) and offers to add it.
+
+Or add it manually with the URL `https://github.com/KindOfNerdy/ha-waipu`, category *Integration*:
+- Home Assistant 2026.11 and newer: *Settings* → *Marketplace* → *Add from link*
+- Older versions: HACS → three-dot menu → *Custom repositories*
 
 **Manual**
 
@@ -14,7 +20,7 @@ Copy `custom_components/waipu/` into `<HA-config>/custom_components/waipu/` and 
 
 ## Adding the integration
 
-*Settings* → *Devices & services* → *Add integration* → **waipu.tv**, then your waipu email + password. Only used to log in — never shown anywhere in the UI; the config entry is titled after your subscription plan once it's known (e.g. "Perfect Plus"), not your email.
+*Settings* → *Devices & services* → *Add integration* → **waipu.tv** (or the second badge in the README), then your waipu email + password. Only used to log in — never shown anywhere in the UI; the config entry is titled after your subscription plan once it's known (e.g. "Perfect Plus"), not your email.
 
 2FA is not supported — see [Troubleshooting and Limitations](Troubleshooting-and-Limitations).
 
