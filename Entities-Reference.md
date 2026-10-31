@@ -88,7 +88,7 @@ The entity's own attributes (reflecting the same next/current recording as `even
 ### Two recording-count sensors
 
 - **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, recording_id, series_id}]`, newest first — only recordings waipu marks as new that you can already watch (finished or currently recording) — scheduled ones don't count. `status` is one of `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — filter on it (or on the watched-status booleans) to build custom lists, see [Automations and Scripts](Automations-and-Scripts). `recording_id` works with `waipu.delete_recording`/`waipu.stop_recording`, `series_id` (may be `None`) with `waipu.delete_serial_recording`.
-- **Total recordings** — state: count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` field shape as above — but unfiltered (every recording, any status or watched state).
+- **Total recordings** — state: count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` field shape as above — but unfiltered (every recording, any status or watched state). Its `is_new` follows the same rule as the counter: scheduled or failed recordings are never new.
 
 ### Serial (series) recordings
 
