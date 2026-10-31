@@ -177,7 +177,7 @@ content: >-
 
 That adds a watched-status marker (🆕 new / ✓ fully watched / ◐ partially watched) after each title — drop the `{%- if ... %}...{% endif %}` part again if you don't want it.
 
-**A separate card for just the unwatched ones:** simplest is pointing the same kind of card at `sensor.waipu_aufnahmen_neue_aufnahmen` instead — its `recordings` list is already filtered to `is_new` entries only, no template filter needed:
+**A separate card for just the unwatched ones:** simplest is pointing the same kind of card at `sensor.waipu_aufnahmen_neue_aufnahmen` instead — its `recordings` list already holds only new recordings you can watch (no scheduled ones), no template filter needed:
 
 ```yaml
 type: markdown

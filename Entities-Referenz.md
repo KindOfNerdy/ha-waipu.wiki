@@ -7,7 +7,9 @@
 > bereits angelegte Entity-IDs nicht um). Die tatsächlichen unter
 > *Entwicklerwerkzeuge → Zustände* nachschauen; die sender-spezifischen
 > (`sensor.<sender>_jetzt` etc.) sind verlässlich, da `<sender>` immer die
-> waipu-Sender-ID ist.
+> waipu-Sender-ID ist. Die Beispiele gehen von einem deutschsprachigen Home
+> Assistant aus; auf Englisch heißen neu angelegte Entities z. B. `_now`
+> statt `_jetzt`.
 
 ## Gerät: waipu Senderübersicht
 
@@ -86,7 +88,7 @@ Die eigenen Attribute der Entity (spiegeln dieselbe nächste/aktuelle Aufnahme w
 
 ### Zwei Aufnahme-Zähler-Sensoren
 
-- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, recording_id, series_id}]`, neueste zuerst — schon auf `is_new`-Einträge gefiltert (genau das ist der Zweck dieses Sensors). `status` ist eins von `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — danach (oder nach den Angesehen-Booleans) filtern, um eigene Listen zu bauen, siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). `recording_id` funktioniert mit `waipu.delete_recording`/`waipu.stop_recording`, `series_id` (kann `None` sein) mit `waipu.delete_serial_recording`.
+- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, recording_id, series_id}]`, neueste zuerst — nur Aufnahmen, die waipu als neu markiert und die man schon ansehen kann (fertig oder gerade laufend) — geplante zählen nicht. `status` ist eins von `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — danach (oder nach den Angesehen-Booleans) filtern, um eigene Listen zu bauen, siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). `recording_id` funktioniert mit `waipu.delete_recording`/`waipu.stop_recording`, `series_id` (kann `None` sein) mit `waipu.delete_serial_recording`.
 - **Aufnahmen gesamt** — Zustand: Anzahl. Attribute: `by_status` (Anzahl pro `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus dieselbe `recordings`-Feldform wie oben — aber ungefiltert (jede Aufnahme, egal welcher Status oder Angesehen-Zustand).
 
 ### Serien-Aufnahmen

@@ -178,7 +178,7 @@ content: >-
 
 Das hängt eine Angesehen-Markierung (🆕 neu / ✓ komplett angesehen / ◐ teilweise angesehen) an jeden Titel — den `{%- if ... %}...{% endif %}`-Teil einfach weglassen, falls nicht gewünscht.
 
-**Eine eigene Karte nur für Ungesehenes:** am einfachsten dieselbe Kartenart auf `sensor.waipu_aufnahmen_neue_aufnahmen` zeigen lassen statt auf `_aufnahmen_gesamt` — dessen `recordings`-Liste ist schon auf `is_new`-Einträge gefiltert, kein Vorlagen-Filter nötig:
+**Eine eigene Karte nur für Ungesehenes:** am einfachsten dieselbe Kartenart auf `sensor.waipu_aufnahmen_neue_aufnahmen` zeigen lassen statt auf `_aufnahmen_gesamt` — dessen `recordings`-Liste enthält schon nur neue, ansehbare Aufnahmen (keine geplanten), kein Vorlagen-Filter nötig:
 
 ```yaml
 type: markdown
