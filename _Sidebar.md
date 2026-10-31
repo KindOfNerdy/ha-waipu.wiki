@@ -18,4 +18,4 @@
 - [Dashboard-Karten](Dashboard-Karten)
 - [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)
 
-[README](https://github.com/KindOfNerdy/ha-waipu#readme)
+README: [Deutsch](https://github.com/KindOfNerdy/ha-waipu#readme) · [English](https://github.com/KindOfNerdy/ha-waipu/blob/main/README.en.md)

@@ -2,7 +2,7 @@
 
 🇩🇪 [Deutsch](Home-DE)
 
-Unofficial Home Assistant integration for [waipu.tv](https://www.waipu.tv/). The [README](https://github.com/KindOfNerdy/ha-waipu#readme) covers installation and a quick start; this wiki goes deeper on individual topics.
+Unofficial Home Assistant integration for [waipu.tv](https://www.waipu.tv/). The [README](https://github.com/KindOfNerdy/ha-waipu/blob/main/README.en.md) covers installation and a quick start; this wiki goes deeper on individual topics.
 
 ## Pages
 

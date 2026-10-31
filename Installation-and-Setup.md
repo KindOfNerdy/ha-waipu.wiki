@@ -8,7 +8,7 @@ Requires Home Assistant 2025.8.0 or newer.
 
 **Marketplace / HACS (recommended)**
 
-Use the one-click badge in the [README](https://github.com/KindOfNerdy/ha-waipu#readme). It opens the repository in the Marketplace (Home Assistant 2026.11 and newer) or in HACS (older versions) and offers to add it.
+Use the one-click badge in the [README](https://github.com/KindOfNerdy/ha-waipu/blob/main/README.en.md). It opens the repository in the Marketplace (Home Assistant 2026.11 and newer) or in HACS (older versions) and offers to add it.
 
 Or add it manually with the URL `https://github.com/KindOfNerdy/ha-waipu`, category *Integration*:
 - Home Assistant 2026.11 and newer: *Settings* → *Marketplace* → *Add from link*
