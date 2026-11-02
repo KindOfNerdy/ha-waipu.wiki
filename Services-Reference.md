@@ -67,7 +67,7 @@ Looks up the currently active rule for that `series_id` internally (there's no n
 
 ## `waipu.launch_on_apple_tv`
 
-Opens the waipu app on the Apple TV configured in the integration options. App launch only — no per-channel deep link, see [Troubleshooting and Limitations](Troubleshooting-and-Limitations).
+Opens the waipu app on the Apple TV configured in the integration options. App launch only — no channel links are known for the tvOS app, see [Troubleshooting and Limitations](Troubleshooting-and-Limitations).
 
 ```yaml
 service: waipu.launch_on_apple_tv
@@ -75,15 +75,17 @@ service: waipu.launch_on_apple_tv
 
 ## `waipu.launch_on_android_tv`
 
-Opens the waipu app on the configured Android TV (via `androidtv_remote`). Same app-launch-only limitation as above.
+Opens the waipu app on the configured Android TV (via `androidtv_remote`). With `station_id` straight onto that channel, without it via the *waipu app link* from the options.
 
 ```yaml
 service: waipu.launch_on_android_tv
+data:
+  station_id: zdf   # optional
 ```
 
 ## `waipu.switch_channel_on_android_tv`
 
-Switches to an *exact* channel by sending its on-screen position as number-key presses — like using a physical remote's number pad. Confirmed working; treat as best-effort rather than guaranteed, see the caveat below.
+Switches straight to a channel — whether the TV is off, another app is running, or waipu is already open. Works for every channel in your package, even without an HA entity for it. media_player and channel picker show the new channel afterwards.
 
 ```yaml
 service: waipu.switch_channel_on_android_tv
@@ -91,4 +93,20 @@ data:
   station_id: swr_bw   # required
 ```
 
-This only works if the *Channel number basis* option matches what the waipu app on the TV is currently displaying (all channels vs. favorites-only) — see [Android TV Channel Switching](Android-TV-Channel-Switching) for the full explanation and how to avoid switching to the wrong channel.
+Details: [Android TV Channel Switching](Android-TV-Channel-Switching).
+
+## `waipu.play_recording_on_android_tv`
+
+Opens a cloud recording right on the Android TV. The recording must be finished or currently recording (`FINISHED`/`RECORDING`, not `SCHEDULED`/`FAILED`).
+
+```yaml
+service: waipu.play_recording_on_android_tv
+data:
+  recording_id: "2115976245"   # required — from the recordings attribute of the recording sensors
+  mode: resume                 # optional: resume (default) | beginning | details
+  position: 600                # optional: play from second 600 (wins over mode)
+```
+
+- `resume` — continue where you left off
+- `beginning` — play from the start
+- `details` — just open the detail page, without playing

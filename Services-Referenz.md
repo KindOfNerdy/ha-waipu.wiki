@@ -67,7 +67,7 @@ Sucht intern die aktuell aktive Regel für diese `series_id` (die eigene ID der 
 
 ## `waipu.launch_on_apple_tv`
 
-Öffnet die waipu-App auf dem in den Integrations-Optionen konfigurierten Apple TV. Nur App-Start — kein sender-spezifischer Deep-Link, siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen).
+Öffnet die waipu-App auf dem in den Integrations-Optionen konfigurierten Apple TV. Nur App-Start — für die tvOS-App sind keine Sender-Links bekannt, siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen).
 
 ```yaml
 service: waipu.launch_on_apple_tv
@@ -75,15 +75,17 @@ service: waipu.launch_on_apple_tv
 
 ## `waipu.launch_on_android_tv`
 
-Öffnet die waipu-App auf dem konfigurierten Android TV (über `androidtv_remote`). Gleiche Nur-App-Start-Einschränkung wie oben.
+Öffnet die waipu-App auf dem konfigurierten Android TV (über `androidtv_remote`). Mit `station_id` direkt auf diesem Sender, ohne mit dem in den Optionen hinterlegten *waipu-App-Link*.
 
 ```yaml
 service: waipu.launch_on_android_tv
+data:
+  station_id: zdf   # optional
 ```
 
 ## `waipu.switch_channel_on_android_tv`
 
-Wechselt auf einen *exakten* Sender, indem dessen Position auf dem Bildschirm als Zifferntasten-Eingabe gesendet wird — wie über den Zifferblock einer physischen Fernbedienung. Live bestätigt funktionsfähig; als Best-Effort behandeln, nicht als Garantie, siehe der Vorbehalt unten.
+Schaltet direkt auf einen Sender um — egal ob der Fernseher aus ist, eine andere App läuft oder waipu schon offen ist. Funktioniert für jeden Sender deines Pakets, auch wenn er in HA nicht als Entity angelegt ist. media_player und Sender-Auswahl-Menü zeigen danach den neuen Sender an.
 
 ```yaml
 service: waipu.switch_channel_on_android_tv
@@ -91,4 +93,20 @@ data:
   station_id: swr_bw   # erforderlich
 ```
 
-Funktioniert nur, wenn die Option *Kanalnummer-Basis* zu dem passt, was die waipu-App auf dem Fernseher gerade zeigt (alle Sender vs. nur Favoriten) — siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel) für die vollständige Erklärung und wie man den falschen Sender vermeidet.
+Details: [Android-TV-Senderwechsel](Android-TV-Senderwechsel).
+
+## `waipu.play_recording_on_android_tv`
+
+Öffnet eine Cloud-Aufnahme direkt auf dem Android TV. Die Aufnahme muss fertig sein oder gerade aufnehmen (`FINISHED`/`RECORDING`, nicht `SCHEDULED`/`FAILED`).
+
+```yaml
+service: waipu.play_recording_on_android_tv
+data:
+  recording_id: "2115976245"   # erforderlich — aus dem recordings-Attribut der Aufnahmen-Sensoren
+  mode: resume                 # optional: resume (Standard) | beginning | details
+  position: 600                # optional: ab Sekunde 600 abspielen (hat Vorrang vor mode)
+```
+
+- `resume` — weiterschauen, wo du aufgehört hast
+- `beginning` — von vorn abspielen
+- `details` — nur die Detailseite öffnen, ohne abzuspielen

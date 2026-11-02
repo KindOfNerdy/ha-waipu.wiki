@@ -2,34 +2,34 @@
 
 🇬🇧 [English](Android-TV-Channel-Switching)
 
-waipu bietet auf Android TV keinen öffentlichen sender-spezifischen Deep-Link — die App kann nur *geöffnet*, ihr aber nicht gesagt werden, welchen Sender sie zeigen soll. Beide Mechanismen unten umgehen das, indem sie die App wie eine physische Fernbedienung fernsteuern, und beide sind live bestätigt funktionsfähig — hängen aber davon ab, dass der Bildschirm-Zustand der App zu dem passt, was diese Integration annimmt, also als Best-Effort behandeln, nicht als garantierten Senderwechsler.
+Die waipu-App für Android TV versteht eigene Links, mit denen man sie direkt auf einen bestimmten Sender oder eine bestimmte Aufnahme schicken kann — dieselben Links, die sie selbst für ihre Kacheln „Ihre Lieblingssender“ im Android-TV-Startbildschirm nutzt. Diese Integration nutzt genau diese Links. Live getestet: Das Umschalten klappt, egal ob der Fernseher aus ist, gerade eine andere App läuft oder waipu schon offen ist.
 
-## Mechanismus 1: exakter Wechsel über Zifferntasten
+## Sender wählen
 
-`waipu.switch_channel_on_android_tv` sendet die *Position* des Zielsenders auf dem Bildschirm als Zifferntasten-Eingabe (`remote.send_command` mit den Keycodes `"0"`–`"9"`), genau wie beim Eintippen einer Kanalnummer auf einer physischen Fernbedienung.
+Alle Wege landen direkt auf dem gewünschten Sender:
 
-**So wird die Position ermittelt:** waipus API liefert kein Kanalnummer-Feld. Die in der App angezeigte Nummer ist einfach die Position des Senders in deiner eigenen Senderliste — 1. Sender → `1`, 8. Sender → `8`, und so weiter. Das wurde durch Abgleich der API-Senderreihenfolge mit der On-Screen-Nummerierung der App bestätigt; sie stimmten exakt überein, weshalb diese Integration die Position live aus derselben Listenreihenfolge berechnet, die die API ohnehin liefert.
+- Das **Sender-Auswahl-Menü** (`select`) nutzen.
+- **Medien-Browser** am media_player („Medien durchsuchen“), Ordner **Sender**: antippen schaltet um.
+- **Weiter-/Zurück-Taste** (Skip-Symbole) der [media_player-Karte](Entities-Referenz): nächster bzw. vorheriger Sender aus deiner Senderliste (also aus der *Senderauswahl* in den Optionen). Am Ende der Liste geht es wieder von vorn los.
+- **Service** [`waipu.switch_channel_on_android_tv`](Services-Referenz) mit der waipu-Sender-ID, z. B. `swr_bw`. Funktioniert auch für Sender, die in HA gar nicht als Entity angelegt sind.
+- **Service** [`waipu.launch_on_android_tv`](Services-Referenz) mit optionaler Sender-ID.
 
-**Der Haken:** diese Liste kann entweder *alle Sender* oder *nur Favoriten* sein — eine client-seitige Anzeige-Einstellung in der waipu-App selbst, die Home Assistant weder auslesen noch ändern kann. Die Option **Kanalnummer-Basis** (siehe [Installation und Einrichtung](Installation-und-Einrichtung)) sagt dieser Integration, gegen welche Liste sie zählen soll. Passt das nicht zu dem, was die App gerade zeigt, wechselt der Service auf den *falschen* Sender — welche Nummer N auch immer gerade in der aktiven Ansicht der App ist — und zwar stillschweigend, da es keinen Rückmeldeweg von der App zurück zu HA gibt, um das zu erkennen.
+Das Umschalten dauert einen kleinen Moment, weil die App den Sender neu lädt. Die Reihenfolge der Sender oder die gerade aktive Ansicht (alle Sender / Favoriten) in der waipu-App spielt keine Rolle.
 
-**Falls Sender ständig falsch landen:** in der waipu-App selbst nachschauen, welche Ansicht (alle Sender / Favoriten) gerade aktiv ist, und *Kanalnummer-Basis* entsprechend setzen.
+## Aufnahmen abspielen
 
-## Mechanismus 2: relativer Schritt über `media_player`
+Am bequemsten über den **Medien-Browser** am media_player („Medien durchsuchen“ an der Karte oder *Medien* in der Seitenleiste), Ordner **Aufnahmen**: Dort liegen alle fertigen und gerade laufenden Aufnahmen, egal ob gesehen oder nicht, neueste zuerst. Antippen spielt die Aufnahme ab und setzt fort, wo du aufgehört hast. Eine normale Media-Control-Karte reicht dafür.
 
-Die Weiter-/Zurück-Taste (Skip-Symbole) der [media_player-Entity](Entities-Referenz) wechselt den Sender um eins, per D-Pad-Navigation (`KEYCODE_DPAD_RIGHT`/`KEYCODE_DPAD_LEFT`).
+Für mehr Kontrolle gibt es [`waipu.play_recording_on_android_tv`](Services-Referenz) — wahlweise:
 
-Das war **nicht** der erste Versuch — die dedizierten Android-Keycodes `CHANNEL_UP`/`CHANNEL_DOWN` existieren, und genau die würde ein echter Fernseher über seinen eigenen Tuner-Eingang beantworten, aber die waipu-App ignoriert sie komplett. Nur D-Pad-Navigation bewegt tatsächlich die Bildschirm-Auswahl, bestätigt durch Live-Test beider Varianten über Entwicklerwerkzeuge → Aktionen → `remote.send_command`.
+| `mode` | Wirkung |
+|---|---|
+| `resume` (Standard) | weiterschauen, wo du aufgehört hast — waipu merkt sich die Stelle selbst |
+| `beginning` | von vorn abspielen, auch wenn du schon angefangen hattest |
+| `details` | nur die Detailseite der Aufnahme öffnen, ohne abzuspielen |
 
-Da das ein *relativer* Schritt ist, kein Sprung zu einem bestimmten Sender, hält es außerdem den gemeinsamen "aktuell eingestellter Sender"-Zustand (genutzt von der Select-Entity und den eigenen Quell-/Medieninfos des media_players) synchron — indem es eine Position in derselben app-nummerierten Liste weiterrückt, gegen die `waipu.switch_channel_on_android_tv` zählt. Daraus folgen zwei Dinge:
+Zusätzlich kann man mit `position` (Sekunden) an eine bestimmte Stelle springen. Ein Beispiel für eine Dashboard-Karte steht unter [Automatisierungen und Skripte](Automatisierungen-und-Skripte#aufnahme-auf-dem-fernseher-abspielen).
 
-- Es funktioniert nur, wenn schon ein Sender bekannt war, von dem aus gestartet wird (z. B. über die Select-Entity oder `media_player.select_source` gewählt) — der Schritt von einem unbekannten Sender aus sendet nur die Taste, ohne etwas zu aktualisieren.
-- Es hat dieselbe **Kanalnummer-Basis**-Abhängigkeit wie Mechanismus 1, aus demselben Grund: die Positionsberechnung ergibt nur Sinn, wenn sie gegen dieselbe Liste zählt, die die App zeigt.
+## Apple TV
 
-## Kurzübersicht
-
-| | Exakter Wechsel (Service) | Relativer Schritt (media_player) |
-|---|---|---|
-| Wählt einen bestimmten Sender | Ja | Nein — bewegt sich ±1 von dort, wo es den Sender vermutet |
-| Braucht einen bekannten Ausgangs-Sender | Nein | Ja |
-| Genutzte Keycodes | `"0"`–`"9"` | `DPAD_RIGHT`/`DPAD_LEFT` |
-| Hängt davon ab, dass Kanalnummer-Basis zur App passt | Ja | Ja |
+Für die waipu-App auf Apple TV sind solche Links nicht bekannt. Dort öffnet die Integration nur die App; der Sender muss danach manuell gewählt werden.

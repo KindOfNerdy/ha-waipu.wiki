@@ -2,34 +2,34 @@
 
 🇩🇪 [Deutsch](Android-TV-Senderwechsel)
 
-waipu exposes no public channel-level deep link on Android TV — the app can only be *opened*, not told which channel to show. Both mechanisms below work around that by remote-controlling the app like a physical remote would, and both are confirmed working — but both depend on the app's on-screen state matching what this integration assumes, so treat them as best-effort rather than a guaranteed channel changer.
+The waipu Android TV app understands its own links that send it straight to a specific channel or recording — the same links it uses itself for its "favorite channels" tiles on the Android TV home screen. This integration uses exactly those links. Tested live: switching works whether the TV is off, another app is running, or waipu is already open.
 
-## Mechanism 1: exact switch via number keys
+## Picking a channel
 
-`waipu.switch_channel_on_android_tv` sends the target channel's on-screen *position* as number-key presses (`remote.send_command` with keycodes `"0"`–`"9"`), exactly like typing a channel number on a physical remote.
+Every way lands directly on the channel you want:
 
-**How the position is derived:** waipu's API doesn't expose a channel number field. The number shown in the app is simply the channel's position in your account's own channel list — 1st channel → `1`, 8th → `8`, and so on. This was confirmed by cross-checking the API's station order against the app's own on-screen numbering; they matched exactly, so this integration recomputes the position live from the same list order the API already returns.
+- Use the **channel picker** (`select`).
+- **Media browser** on the media_player ("Browse media"), **Channels** folder: tap to switch.
+- **Next/previous button** (skip icons) on the [media_player card](Entities-Reference): next or previous channel in your channel list (the *Channel selection* from the options), wrapping around at the end.
+- **Service** [`waipu.switch_channel_on_android_tv`](Services-Reference) with the waipu station id, e.g. `swr_bw`. Also works for channels that don't have an HA entity.
+- **Service** [`waipu.launch_on_android_tv`](Services-Reference) with an optional station id.
 
-**The catch:** that list can be either *all channels* or *favorites only* — a client-side display setting inside the waipu app itself, which Home Assistant has no way to read or change. The **Channel number basis** option (see [Installation and Setup](Installation-and-Setup)) tells this integration which list to count against. If it doesn't match what the app is actually showing, the service switches to the *wrong* channel — whatever number N happens to be in the app's active view — silently, since there's no feedback path from the app back to HA to detect the mismatch.
+Switching takes a brief moment while the app loads the channel. The channel order or the active view (all channels / favorites) in the waipu app doesn't matter.
 
-**If channels keep landing wrong:** check which view (all channels / favorites) is currently active in the waipu app itself, and set *Channel number basis* to match.
+## Playing recordings
 
-## Mechanism 2: relative step via `media_player`
+Easiest via the **media browser** on the media_player ("Browse media" on the card or *Media* in the sidebar), **Recordings** folder: it holds every finished or currently recording recording, watched or not, newest first. Tapping one plays it, resuming where you left off. A plain media control card is all you need.
 
-The [media_player entity](Entities-Reference)'s next-track/previous-track (skip) buttons step the channel by one, via D-pad navigation (`KEYCODE_DPAD_RIGHT`/`KEYCODE_DPAD_LEFT`).
+For more control there's [`waipu.play_recording_on_android_tv`](Services-Reference) — your choice of:
 
-This was **not** the first thing tried — the dedicated `CHANNEL_UP`/`CHANNEL_DOWN` Android keycodes exist and are what a real TV's own tuner input responds to, but the waipu app itself ignores them entirely. Only D-pad navigation actually moves the on-screen selection, confirmed by testing both live via Developer Tools → Actions → `remote.send_command`.
+| `mode` | Effect |
+|---|---|
+| `resume` (default) | continue where you left off — waipu remembers the spot itself |
+| `beginning` | play from the start, even if you'd already started watching |
+| `details` | just open the recording's detail page, without playing |
 
-Because this is a *relative* step, not a jump to a specific channel, it also keeps the shared "currently tuned channel" (used by the select entity and the media_player's own source/media info) in sync — by advancing one position in the same app-numbered list `waipu.switch_channel_on_android_tv` counts against. Two things follow from that:
+Additionally, `position` (seconds) jumps to a specific spot. A dashboard example is in [Automations and Scripts](Automations-and-Scripts#playing-a-recording-on-the-tv).
 
-- It only works starting from a channel *this integration* already knew about (e.g. you picked it via the select entity or `media_player.select_source` at some point) — stepping from a channel it never knew about just sends the key press without updating anything.
-- It has the exact same **Channel number basis** dependency as mechanism 1, for the same reason: the position math only makes sense if it's counting against the same list the app is showing.
+## Apple TV
 
-## Quick reference
-
-| | Exact switch (service) | Relative step (media_player) |
-|---|---|---|
-| Picks a specific channel | Yes | No — moves ±1 from wherever it thinks you are |
-| Needs a known starting channel | No | Yes |
-| Keycodes used | `"0"`–`"9"` | `DPAD_RIGHT`/`DPAD_LEFT` |
-| Depends on Channel number basis matching the app | Yes | Yes |
+No such links are known for the waipu Apple TV app. There the integration only opens the app; the channel has to be picked manually afterwards.

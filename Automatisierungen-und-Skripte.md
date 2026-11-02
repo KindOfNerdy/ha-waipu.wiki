@@ -195,7 +195,31 @@ content: >-
 
 Der Aufnahme-Kalender (`calendar.waipu_aufnahmen`) listet ebenfalls jede Aufnahme, egal welchen Status — eine normale Kalenderkarte zeigt dasselbe ohne Vorlage, wenn man in ein vergangenes Datum blättert, nur eben einen Monat auf einmal statt als flache Liste.
 
-**Direkt zur Aufnahmen-Ansicht auf dem Fernseher springen:** Auf Android TV macht genau das `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` (Deep-Link `waipu://recordings`) — siehe [Entities-Referenz](Entities-Referenz#android-tv-shortcut-buttons). Apple TV hat keinen sektionsspezifischen Deep-Link (dieselbe Einschränkung wie beim Senderwechsel, siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)) — `waipu.launch_on_apple_tv` öffnet die App nur auf dem letzten Stand.
+**Direkt zur Aufnahmen-Ansicht auf dem Fernseher springen:** Auf Android TV macht genau das `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` (Link `waipu://recordings`) — siehe [Entities-Referenz](Entities-Referenz#android-tv-shortcut-buttons). Apple TV kennt keine solchen Links (siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)) — `waipu.launch_on_apple_tv` öffnet die App nur auf dem letzten Stand.
+
+## Aufnahme auf dem Fernseher abspielen
+
+Nur Android TV. Ein Skript, das eine Aufnahme startet — von einer Karte aus mit der `recording_id` aus der `recordings`-Liste aufgerufen:
+
+```yaml
+script:
+  waipu_aufnahme_abspielen:
+    alias: "waipu: Aufnahme abspielen"
+    fields:
+      recording_id:
+        description: recording_id aus dem recordings-Attribut
+        example: "2115976245"
+      mode:
+        description: resume (fortsetzen) | beginning (von vorn) | details (nur Detailseite)
+        example: resume
+    sequence:
+      - service: waipu.play_recording_on_android_tv
+        data:
+          recording_id: "{{ recording_id }}"
+          mode: "{{ mode | default('resume') }}"
+```
+
+Für eine „Fortsetzen“/„Abspielen“-Beschriftung eignet sich `position_percentage` aus derselben Liste: `0` heißt noch nicht angefangen, alles darüber ist der Fortschritt in Prozent.
 
 ## Zu einem Sender springen, per Skript
 
@@ -217,4 +241,4 @@ script:
           option: "{{ channel }}"
 ```
 
-`media_player.select_source` an der media_player-Entity funktioniert genauso und nimmt dieselben Sendernamen — je nachdem, welche Entity das eigene Dashboard schon nutzt.
+`media_player.play_media` an der media_player-Entity mit `media_content_type: channel` und der Sender-ID (z. B. `zdf`) funktioniert genauso.

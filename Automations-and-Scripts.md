@@ -194,7 +194,31 @@ content: >-
 
 The recordings calendar (`calendar.waipu_aufnahmen`) lists every recording too, any status — a standard calendar card browsed to a past date shows the same thing without templating, just one month at a time instead of a flat list.
 
-**Jumping straight to the recordings screen on the TV itself:** on Android TV, `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` does exactly that (deep link `waipu://recordings`) — see [Entities Reference](Entities-Reference#android-tv-shortcut-buttons). Apple TV has no per-section deep link (same limitation as channel switching, see [Troubleshooting and Limitations](Troubleshooting-and-Limitations)) — `waipu.launch_on_apple_tv` only opens the app to wherever it last was.
+**Jumping straight to the recordings screen on the TV itself:** on Android TV, `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` does exactly that (link `waipu://recordings`) — see [Entities Reference](Entities-Reference#android-tv-shortcut-buttons). Apple TV knows no such links (see [Troubleshooting and Limitations](Troubleshooting-and-Limitations)) — `waipu.launch_on_apple_tv` only opens the app to wherever it last was.
+
+## Playing a recording on the TV
+
+Android TV only. A script that starts a recording — called from a card with the `recording_id` from the `recordings` list:
+
+```yaml
+script:
+  waipu_play_recording:
+    alias: "waipu: play recording"
+    fields:
+      recording_id:
+        description: recording_id from the recordings attribute
+        example: "2115976245"
+      mode:
+        description: resume | beginning (from the start) | details (detail page only)
+        example: resume
+    sequence:
+      - service: waipu.play_recording_on_android_tv
+        data:
+          recording_id: "{{ recording_id }}"
+          mode: "{{ mode | default('resume') }}"
+```
+
+For a "Resume" vs. "Play" label, use `position_percentage` from the same list: `0` means not started yet, anything above is the progress in percent.
 
 ## Jump to a channel from a script
 
@@ -216,4 +240,4 @@ script:
           option: "{{ channel }}"
 ```
 
-`media_player.select_source` on the media_player entity works the same way and takes the same channel names — pick whichever entity your dashboard already uses.
+`media_player.play_media` on the media_player entity with `media_content_type: channel` and the station id (e.g. `zdf`) works the same way.

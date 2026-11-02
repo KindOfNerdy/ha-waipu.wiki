@@ -4,7 +4,7 @@
 
 ## Bekannte Einschränkungen
 
-- **Kein sender-spezifischer Deep-Link.** Weder die waipu-tvOS- noch die waipu-Android-TV-App bieten einen öffentlichen Deep-Link zum Senderwechsel. Der App-Start (über `select_source`, `play_media`, oder die Launch-Services) öffnet immer das, was die App selbst zuletzt gezeigt hat. Android TV hat zwei funktionierende (aber Best-Effort-)Workarounds — siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel) — Apple TV keinen; der Sender muss nach dem Start manuell gewählt werden.
+- **Apple TV: nur App-Start.** Für die waipu-tvOS-App sind keine Links bekannt, mit denen man einen Sender oder eine Aufnahme direkt öffnen könnte. Der App-Start (über `select_source`, `play_media` oder `waipu.launch_on_apple_tv`) öffnet immer das, was die App zuletzt gezeigt hat; der Sender muss danach manuell gewählt werden. Auf Android TV geht beides direkt, siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel).
 - **Keine 2FA.** waipu unterstützt aktuell nur reinen Passwort-Login. Sollte 2FA für dein Konto irgendwann aktiviert werden, funktioniert der Login-Ablauf nicht mehr, bis diese Integration entsprechend überarbeitet wird.
 - **API-Änderungen.** waipu hat serverseitig schon mehrfach ältere App-Versionen blockiert. Liefert die Integration plötzlich nichts mehr (Sender, EPG oder Aufnahmen alle leer), zuerst nach einem Update dieser Integration schauen, bevor man etwas anderes vermutet.
 - **Cloud-DVR-Funktionen brauchen das passende Abo.** Aufnahme-Buttons/Sensoren/der Kalender erscheinen nur bei Perfect, Perfect Plus oder O2 TV L/XL — serverseitig am Abo-Namen erkannt, nicht lokal überschreibbar.
@@ -13,9 +13,7 @@
 
 ## Häufige Probleme
 
-**Android-TV-Senderwechsel landet auf dem falschen Sender.** Fast immer eine Abweichung bei *Kanalnummer-Basis* — siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel) für die vollständige Erklärung. Nachschauen, welche Ansicht die waipu-App gerade zeigt, und die Option entsprechend setzen.
-
-**Senderwechsel macht nichts bei einem Kaltstart.** `remote.turn_on` bestätigt nur, dass der Fernseher eingeschaltet ist, nicht dass die App fertig gestartet ist — **Wartezeit vor Senderwahl auf Android TV** in den Optionen erhöhen (siehe [Installation und Einrichtung](Installation-und-Einrichtung)).
+**Android-TV-Senderwechsel macht nichts.** Prüfen, ob die waipu-App auf dem Fernseher aktuell ist und die konfigurierte Android-TV-remote-Entity erreichbar ist (Zustand nicht `unavailable`). Zum Testen unter *Entwicklerwerkzeuge → Aktionen* `remote.turn_on` mit `activity: waipu://tv?id=zdf` an die remote-Entity schicken — schaltet das nicht auf ZDF, liegt es am Fernseher/der App, nicht an dieser Integration.
 
 **Die media_player-Entity bleibt `idle`, obwohl waipu eindeutig läuft.** Wurde die App anders geöffnet (eigene Fernbedienung, andere Automatisierung) statt über diese Integration, sollte `state` trotzdem über `current_activity` auf `playing` springen — aber erst, sobald der Coordinator das mitbekommen hat. Falls nicht, nachschauen, ob das `current_activity`-Attribut der konfigurierten Android-TV-remote-Entity tatsächlich das waipu-Package zeigt (`de.exaring.waipu`) — den Zustand unter *Entwicklerwerkzeuge → Zustände* prüfen.
 
