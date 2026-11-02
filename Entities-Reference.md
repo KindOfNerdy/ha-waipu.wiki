@@ -51,7 +51,7 @@ TV playback control — one set per config entry, regardless of how many channel
 
 Not a real player — waipu streams are Widevine-DRM-protected, so HA can't play them. This is a *control surface* that proxies actions to whichever TV is configured.
 
-- **Media browser** ("Browse media"): *Recordings* folder (every playable recording, series with several episodes as subfolders; Android TV with a DVR subscription only) *Channels* and *TV guide* (running and upcoming programs per channel; running plays live, upcoming opens the detail page). Tapping plays or switches, see [Android TV Channel Switching](Android-TV-Channel-Switching).
+- **Media browser** ("Browse media"): *Recordings* folder (every playable recording, series with several episodes as subfolders; Android TV with a DVR subscription only) *Channels* and *TV guide* (running and upcoming programs per channel; running plays live, upcoming offers details on the TV, record episode/series or delete recording). Tapping plays or switches, see [Android TV Channel Switching](Android-TV-Channel-Switching).
 - **`source_list`** — the waipu app's sections: **Live TV**, **Recordings**, **EPG** (Android TV; on Apple TV just *Live TV*, which opens the app). **`select_source`** jumps straight to that section; channels are picked via the media browser or the channel picker. A channel name as source still works (for automations from before 1.8).
 - **`turn_on`** restores whichever channel was selected before the last `turn_off`. **`turn_off`** turns off the real TV.
 - **Volume up/down/mute**: forwarded to the real TV. On Apple TV, volume level and mute state are also read back from it. On Android TV there's no absolute level, only discrete keys.
