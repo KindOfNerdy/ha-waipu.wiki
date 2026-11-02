@@ -18,7 +18,7 @@ Switching takes a brief moment while the app loads the channel. The channel orde
 
 ## Programs from the TV guide
 
-The media browser has a **TV guide** folder: per channel the running and upcoming programs of the next few hours. Tapping the running program plays it live. An upcoming one offers **Details on the TV**, **Record episode** and **Record series**; recording goes straight through waipu, no TV needed. Scheduled programs are marked "⏺ scheduled" and offer **Delete recording**. Without recording rights (plan, channel or program) an upcoming program opens its detail page directly.
+The media browser has a **TV guide** folder: per channel the running and upcoming programs of the next few hours. Tapping the running program plays it live. An upcoming one offers **Details on the TV**, **Record episode** and **Record series**; recording goes straight through waipu, no TV needed. Scheduled programs are marked "⏺ scheduled" and offer **Cancel recording**; if a series recording already runs for the series, **Stop series recording** replaces "Record series" (what's recorded stays). Without recording rights (plan, channel or program) an upcoming program opens its detail page directly.
 
 For cards and automations, [`waipu.open_program_on_android_tv`](Services-Reference) opens any program's detail page — without arguments the running program of the tuned channel. For running programs that page also offers **Restart** (from the beginning); the waipu app has no direct link for that.
 

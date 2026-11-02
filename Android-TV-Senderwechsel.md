@@ -18,7 +18,7 @@ Das Umschalten dauert einen kleinen Moment, weil die App den Sender neu lädt. D
 
 ## Sendungen aus dem Programm
 
-Im Medien-Browser gibt es den Ordner **Programm**: pro Sender die laufende und die kommenden Sendungen der nächsten Stunden. Die laufende Sendung antippen spielt sie live ab. Eine kommende Sendung bietet **Details am TV**, **Folge aufnehmen** und **Serie aufnehmen** an; Aufnehmen läuft direkt über waipu, ohne Fernseher. Geplante Sendungen sind mit „⏺ geplant“ markiert und bieten **Aufnahme löschen**. Ohne Aufnahme-Recht (Abo, Sender oder Sendung) öffnet eine kommende Sendung direkt ihre Detailseite.
+Im Medien-Browser gibt es den Ordner **Programm**: pro Sender die laufende und die kommenden Sendungen der nächsten Stunden. Die laufende Sendung antippen spielt sie live ab. Eine kommende Sendung bietet **Details am TV**, **Folge aufnehmen** und **Serie aufnehmen** an; Aufnehmen läuft direkt über waipu, ohne Fernseher. Geplante Sendungen sind mit „⏺ geplant“ markiert und bieten **Aufnahme abbrechen**; läuft für die Serie schon eine Serien-Aufnahme, steht statt „Serie aufnehmen“ **Serien-Aufnahme beenden** da (bereits Aufgenommenes bleibt). Ohne Aufnahme-Recht (Abo, Sender oder Sendung) öffnet eine kommende Sendung direkt ihre Detailseite.
 
 Für Karten und Automationen öffnet [`waipu.open_program_on_android_tv`](Services-Referenz) die Detailseite einer beliebigen Sendung — ohne Angaben die laufende Sendung des eingestellten Senders. Dort gibt es bei laufenden Sendungen auch **Restart** (von vorn); einen direkten Link dafür bietet die waipu-App nicht.
 
