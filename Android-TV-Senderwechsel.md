@@ -16,6 +16,12 @@ Alle Wege landen direkt auf dem gewünschten Sender:
 
 Das Umschalten dauert einen kleinen Moment, weil die App den Sender neu lädt. Die Reihenfolge der Sender oder die gerade aktive Ansicht (alle Sender / Favoriten) in der waipu-App spielt keine Rolle.
 
+## Sendungen aus dem Programm
+
+Im Medien-Browser gibt es den Ordner **Programm**: pro Sender die laufende und die kommenden Sendungen der nächsten Stunden. Die laufende Sendung antippen spielt sie live ab, eine kommende öffnet ihre **Detailseite** in der waipu-App (Aufnehmen, Erinnern).
+
+Für Karten und Automationen öffnet [`waipu.open_program_on_android_tv`](Services-Referenz) die Detailseite einer beliebigen Sendung — ohne Angaben die laufende Sendung des eingestellten Senders. Dort gibt es bei laufenden Sendungen auch **Restart** (von vorn); einen direkten Link dafür bietet die waipu-App nicht.
+
 ## Aufnahmen abspielen
 
 Am bequemsten über den **Medien-Browser** am media_player („Medien durchsuchen“ an der Karte oder *Medien* in der Seitenleiste), Ordner **Aufnahmen**: Dort liegen alle fertigen und gerade laufenden Aufnahmen, egal ob gesehen oder nicht, neueste zuerst; mehrere Folgen derselben Serie sind in einem eigenen Ordner gesammelt, die Serien-Ordner stehen oben und sind nach Titel sortiert. Antippen spielt die Aufnahme ab und setzt fort, wo du aufgehört hast. Eine normale Media-Control-Karte reicht dafür.

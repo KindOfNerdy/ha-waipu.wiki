@@ -95,6 +95,18 @@ data:
 
 Details: [Android-TV-Senderwechsel](Android-TV-Senderwechsel).
 
+## `waipu.open_program_on_android_tv`
+
+Öffnet die Detailseite einer Sendung aus dem EPG auf dem Android TV — dort gibt es Live sehen, Restart (bei laufenden Sendungen), Aufnehmen und Erinnern. Mit `autoplay: true` startet die Sendung direkt (bei einer laufenden Sendung heißt das live).
+
+```yaml
+service: waipu.open_program_on_android_tv
+data:
+  station_id: zdf            # optional — Standard: der eingestellte Sender
+  program_id: "ad8375c7-…"   # optional — Standard: die laufende Sendung; aus den Sensoren jetzt/danach (auch upcoming) oder dem Aufnahmen-Kalender
+  autoplay: false            # optional — true: abspielen statt Detailseite
+```
+
 ## `waipu.play_recording_on_android_tv`
 
 Öffnet eine Cloud-Aufnahme direkt auf dem Android TV. Die Aufnahme muss fertig sein oder gerade aufnehmen (`FINISHED`/`RECORDING`, nicht `SCHEDULED`/`FAILED`).

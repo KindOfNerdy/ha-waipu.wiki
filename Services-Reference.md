@@ -95,6 +95,18 @@ data:
 
 Details: [Android TV Channel Switching](Android-TV-Channel-Switching).
 
+## `waipu.open_program_on_android_tv`
+
+Opens an EPG program's detail page on the Android TV — with live TV, restart (for running programs), record and reminder. With `autoplay: true` the program plays directly (live, for a running program).
+
+```yaml
+service: waipu.open_program_on_android_tv
+data:
+  station_id: zdf            # optional — default: the tuned channel
+  program_id: "ad8375c7-…"   # optional — default: the running program; from the now/next sensors (also upcoming) or the recordings calendar
+  autoplay: false            # optional — true: play instead of the detail page
+```
+
 ## `waipu.play_recording_on_android_tv`
 
 Opens a cloud recording right on the Android TV. The recording must be finished or currently recording (`FINISHED`/`RECORDING`, not `SCHEDULED`/`FAILED`).

@@ -16,6 +16,12 @@ Every way lands directly on the channel you want:
 
 Switching takes a brief moment while the app loads the channel. The channel order or the active view (all channels / favorites) in the waipu app doesn't matter.
 
+## Programs from the TV guide
+
+The media browser has a **TV guide** folder: per channel the running and upcoming programs of the next few hours. Tapping the running program plays it live; an upcoming one opens its **detail page** in the waipu app (record, reminder).
+
+For cards and automations, [`waipu.open_program_on_android_tv`](Services-Reference) opens any program's detail page — without arguments the running program of the tuned channel. For running programs that page also offers **Restart** (from the beginning); the waipu app has no direct link for that.
+
 ## Playing recordings
 
 Easiest via the **media browser** on the media_player ("Browse media" on the card or *Media* in the sidebar), **Recordings** folder: it holds every finished or currently recording recording, watched or not, newest first; several episodes of the same series are grouped in their own folder, with series folders first, sorted by title. Tapping one plays it, resuming where you left off. A plain media control card is all you need.
