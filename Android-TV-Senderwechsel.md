@@ -18,7 +18,7 @@ Das Umschalten dauert einen kleinen Moment, weil die App den Sender neu lädt. D
 
 ## Aufnahmen abspielen
 
-Am bequemsten über den **Medien-Browser** am media_player („Medien durchsuchen“ an der Karte oder *Medien* in der Seitenleiste), Ordner **Aufnahmen**: Dort liegen alle fertigen und gerade laufenden Aufnahmen, egal ob gesehen oder nicht, neueste zuerst. Antippen spielt die Aufnahme ab und setzt fort, wo du aufgehört hast. Eine normale Media-Control-Karte reicht dafür.
+Am bequemsten über den **Medien-Browser** am media_player („Medien durchsuchen“ an der Karte oder *Medien* in der Seitenleiste), Ordner **Aufnahmen**: Dort liegen alle fertigen und gerade laufenden Aufnahmen, egal ob gesehen oder nicht, neueste zuerst; mehrere Folgen derselben Serie sind in einem eigenen Ordner gesammelt, die Serien-Ordner stehen oben und sind nach Titel sortiert. Antippen spielt die Aufnahme ab und setzt fort, wo du aufgehört hast. Eine normale Media-Control-Karte reicht dafür.
 
 Für mehr Kontrolle gibt es [`waipu.play_recording_on_android_tv`](Services-Referenz) — wahlweise:
 

@@ -18,7 +18,7 @@ Switching takes a brief moment while the app loads the channel. The channel orde
 
 ## Playing recordings
 
-Easiest via the **media browser** on the media_player ("Browse media" on the card or *Media* in the sidebar), **Recordings** folder: it holds every finished or currently recording recording, watched or not, newest first. Tapping one plays it, resuming where you left off. A plain media control card is all you need.
+Easiest via the **media browser** on the media_player ("Browse media" on the card or *Media* in the sidebar), **Recordings** folder: it holds every finished or currently recording recording, watched or not, newest first; several episodes of the same series are grouped in their own folder, with series folders first, sorted by title. Tapping one plays it, resuming where you left off. A plain media control card is all you need.
 
 For more control there's [`waipu.play_recording_on_android_tv`](Services-Reference) — your choice of:
 
