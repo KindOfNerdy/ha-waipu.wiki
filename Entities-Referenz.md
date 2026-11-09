@@ -57,9 +57,23 @@ Kein echter Player — waipu-Streams sind Widevine-DRM-geschützt, HA kann sie n
 - **`turn_on`** stellt den Sender wieder her, der vor dem letzten `turn_off` gewählt war. **`turn_off`** schaltet den echten Fernseher aus.
 - **Lautstärke rauf/runter/stumm**: an den echten Fernseher weitergereicht. Auf Apple TV werden Lautstärke-Pegel und Stumm-Status auch von dort zurückgelesen. Auf Android TV gibt es keinen absoluten Pegel, nur diskrete Tasten.
 - **Weiter-/Zurück-Taste (Skip-Symbole)**, nur Android TV: nächster/vorheriger Sender aus deiner Senderliste, am Ende geht es wieder von vorn los. Siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel).
+- **Pause/Play** (Android TV): über die Google-Cast-Entität, falls eingerichtet, sonst über die Pause-Taste der Fernbedienung. Bei einer Live-Sendung, die waipu nicht pausieren lässt, wird das nicht angeboten. **Springen** in Aufnahmen und waiputhek-Filmen (über Cast; Aufnahmen auch ohne, per Deep-Link). `state` ist `paused`, solange waipu pausiert (nur mit Cast).
 - **`state`** wird live von der echten TV-Entity gelesen — wird der Fernseher anders ausgeschaltet (eigene Fernbedienung, andere Automatisierung, HDMI-CEC, ...), spiegelt sich das auch hier wider. Auf Android TV folgen `state`/Quelle/Medieninfo außerdem dem `current_activity`-Attribut der `androidtv_remote`-Entity: waipu anders zu öffnen setzt `state` auf `playing`, zu einer anderen App zu wechseln (Netflix, ...) setzt ihn zurück auf `idle` — das erkennt nur, *dass* waipu offen ist, nie *welcher* Sender.
 
-Attribute: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (von dem, was vermutlich gerade läuft), `target_apple_tv`/`target_android_tv` (je nachdem, was konfiguriert ist).
+Attribute: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (von dem, was vermutlich gerade läuft), `target_apple_tv`/`target_android_tv` (je nachdem, was konfiguriert ist). Mit Google-Cast-Entität außerdem `restart_available` (live: ob [`waipu.restart_program`](Services-Referenz#waipurestart_program) bei der laufenden Sendung erlaubt ist), `timeshift_minutes` (live mit Pause oder Restart: wie weit hinter Live) und bei einer Aufnahme `recording_id` und `recording_station_id`; `media_position`/`media_duration` bei Aufnahmen und waiputhek-Filmen.
+
+#### Was gerade läuft (Google Cast)
+
+`androidtv_remote` meldet nur, *dass* waipu vorn ist, nie was es abspielt. Der `media_player` des Fernsehers aus der [Google-Cast-Integration](https://www.home-assistant.io/integrations/cast/) meldet es — allerdings nur den Titel und wie weit es ist, keinen Sender. Den Rest ermittelt die Integration: Ein Live-Titel wird im Programm gesucht (zu dem Zeitpunkt, den du gerade siehst, damit klappt auch Restart), alles andere mit deinen Aufnahmen abgeglichen, und was keine Aufnahme ist, ist ein Film aus der waiputhek. Als *Google-Cast-Entität* unter *Konfigurieren → Android TV* ausgewählt, zeigt die Karte:
+
+| Am Fernseher läuft | Quelle | Die Karte zeigt |
+|---|---|---|
+| Live-TV | *Live-TV* | Sender und Sendung — auch nach einem Senderwechsel am Fernseher selbst |
+| Live mit Pause oder Restart | *Live-TV* | die Sendung auf dem Bildschirm und `timeshift_minutes` (wie weit hinter Live) |
+| eine Aufnahme | *Aufnahmen* | Titel, Sender, von dem sie stammt, Fortschrittsbalken |
+| ein Film aus der waiputhek | *Mediathek* | Titel, Bild, Fortschrittsbalken |
+
+Das folgt innerhalb von ein bis zwei Sekunden. Eine aus HA gestartete Aufnahme erscheint sofort, ohne auf Cast zu warten. Werbung sieht Cast nicht — während eines Werbeblocks meldet es die Sendung, und die Position zählt weiter.
 
 ### Die Sender-Select-Entity
 

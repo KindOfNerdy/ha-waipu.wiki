@@ -52,6 +52,33 @@ cards:
       - entity: select.waipu_wiedergabe_sender_wahlen
 ```
 
+## "Restart" button, only when allowed
+
+The conditional card can't check attributes, so first add a template helper: *Settings → Devices & services → Helpers → Create helper → Template → Template binary sensor*, name `waipu restart available`, state template:
+
+```jinja
+{{ state_attr('media_player.waipu_wiedergabe', 'restart_available') }}
+```
+
+Then:
+
+```yaml
+type: conditional
+conditions:
+  - condition: state
+    entity: binary_sensor.waipu_restart_available
+    state: "on"
+card:
+  type: button
+  name: Restart
+  icon: mdi:restart
+  tap_action:
+    action: perform-action
+    perform_action: waipu.restart_program
+```
+
+Needs the Google Cast entity, see [Installation and Setup](Installation-and-Setup).
+
 ## Program details with FSK / rerun flag
 
 Uses the `description`/`parental_guidance`/`rerun` attributes documented in [Entities Reference](Entities-Reference).

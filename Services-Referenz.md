@@ -122,3 +122,14 @@ data:
 - `resume` — weiterschauen, wo du aufgehört hast
 - `beginning` — von vorn abspielen
 - `details` — nur die Detailseite öffnen, ohne abzuspielen
+
+## `waipu.restart_program`
+
+Startet die gerade am Android TV laufende Live-Sendung von vorn — das „Restart“ von waipu. Braucht die Google-Cast-Entität des Fernsehers (*Konfigurieren → Android TV*). Manche Sendungen erlauben das nicht (waipu verbietet dort das Spulen, z. B. bei ProSieben/SAT.1) — dann bricht der Aufruf mit einer Meldung ab; das Attribut `restart_available` der waipu-Wiedergabe sagt es vorher.
+
+```yaml
+service: waipu.restart_program
+```
+
+Aufnahmen und waiputhek-Filme brauchen dafür keinen Service: im Fortschrittsbalken der waipu-Wiedergabe ganz nach links ziehen (in Automatisierungen: `media_player.media_seek` mit `seek_position: 0`).
+

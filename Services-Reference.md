@@ -122,3 +122,14 @@ data:
 - `resume` — continue where you left off
 - `beginning` — play from the start
 - `details` — just open the detail page, without playing
+
+## `waipu.restart_program`
+
+Starts the live program currently on the Android TV over from its beginning — waipu's "restart". Needs the TV's Google Cast entity (*Configure → Android TV*). Some programs don't allow it (waipu forbids seeking there, e.g. on ProSieben/SAT.1) — the call then fails with a message; the waipu player's `restart_available` attribute tells beforehand.
+
+```yaml
+service: waipu.restart_program
+```
+
+Recordings and waiputhek movies don't need a service for this: drag the waipu player's progress bar all the way to the left (in automations: `media_player.media_seek` with `seek_position: 0`).
+

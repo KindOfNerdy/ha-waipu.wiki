@@ -56,9 +56,23 @@ Not a real player — waipu streams are Widevine-DRM-protected, so HA can't play
 - **`turn_on`** restores whichever channel was selected before the last `turn_off`. **`turn_off`** turns off the real TV.
 - **Volume up/down/mute**: forwarded to the real TV. On Apple TV, volume level and mute state are also read back from it. On Android TV there's no absolute level, only discrete keys.
 - **Next-track / previous-track (skip icons)**, Android TV only: next/previous channel in your channel list, wrapping around at the end. See [Android TV Channel Switching](Android-TV-Channel-Switching).
+- **Pause/play** (Android TV): via the Google Cast entity if configured, otherwise the remote's play/pause key. Not offered for a live program waipu doesn't let you pause. **Seek** in recordings and waiputhek movies (Cast; recordings also without it, via a deep link). `state` is `paused` while waipu is paused (Cast only).
 - **`state`** is read live from the real TV entity — turning it off some other way (its own remote, another automation, HDMI-CEC, ...) is reflected here too. On Android TV, `state`/source/media info also follow the `androidtv_remote` entity's own `current_activity` attribute: opening waipu some other way turns `state` to `playing`, and switching away to a different app (Netflix, ...) clears it back to `idle` — this only detects *that* waipu is open, never *which* channel.
 
-Attributes: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (of whatever's presumed to be showing), `target_apple_tv`/`target_android_tv` (whichever is configured).
+Attributes: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (of whatever's presumed to be showing), `target_apple_tv`/`target_android_tv` (whichever is configured). With the Google Cast entity also `restart_available` (live: whether [`waipu.restart_program`](Services-Reference#waipurestart_program) is allowed for the running program), `timeshift_minutes` (live, paused or restarted: how far behind live), and for a recording `recording_id` and `recording_station_id`; `media_position`/`media_duration` for recordings and waiputhek movies.
+
+#### What's playing (Google Cast)
+
+`androidtv_remote` only reports *that* waipu is in front, never what it plays. The TV's [Google Cast](https://www.home-assistant.io/integrations/cast/) `media_player` does report it — though only the title and how far in it is, no channel. The integration works out the rest: a live title is looked up in the TV guide (for the moment you're actually watching, so restart works too), anything else is checked against your recordings, and what isn't a recording is a waiputhek movie. Selected as *Google Cast entity* under *Configure → Android TV*, the card shows:
+
+| On the TV | Source | The card shows |
+|---|---|---|
+| live TV | *Live TV* | channel and program — also after switching on the TV itself |
+| live, paused or restarted | *Live TV* | the program on screen and `timeshift_minutes` (how far behind live) |
+| a recording | *Recordings* | title, the channel it was recorded from, progress bar |
+| a waiputhek movie | *Media library* | title, image, progress bar |
+
+It follows within a second or two. A recording played from HA shows up immediately, without waiting for Cast. Ads aren't visible to Cast — during an ad break it reports the program and the position keeps counting.
 
 ### The channel select entity
 

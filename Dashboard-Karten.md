@@ -52,6 +52,33 @@ cards:
       - entity: select.waipu_wiedergabe_sender_wahlen
 ```
 
+## „Von vorn“-Knopf, nur wenn erlaubt
+
+Die Bedingungskarte kann keine Attribute prüfen, deshalb zuerst einen Template-Helfer anlegen: *Einstellungen → Geräte & Dienste → Helfer → Helfer erstellen → Template → Template-Binärsensor*, Name `waipu Restart möglich`, Zustandsvorlage:
+
+```jinja
+{{ state_attr('media_player.waipu_wiedergabe', 'restart_available') }}
+```
+
+Dann:
+
+```yaml
+type: conditional
+conditions:
+  - condition: state
+    entity: binary_sensor.waipu_restart_moglich
+    state: "on"
+card:
+  type: button
+  name: Von vorn
+  icon: mdi:restart
+  tap_action:
+    action: perform-action
+    perform_action: waipu.restart_program
+```
+
+Braucht die Google-Cast-Entität, siehe [Installation und Einrichtung](Installation-und-Einrichtung).
+
 ## Programmdetails mit FSK/Wiederholungs-Kennzeichnung
 
 Nutzt die `description`/`parental_guidance`/`rerun`-Attribute, dokumentiert in [Entities-Referenz](Entities-Referenz).
