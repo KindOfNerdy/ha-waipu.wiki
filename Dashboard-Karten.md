@@ -2,6 +2,8 @@
 
 🇬🇧 [English](Dashboard-Cards)
 
+**Am einfachsten: die eingebauten Karten.** Seit 2.3.0 bringt die Integration fünf eigene Karten mit, ohne zusätzliche Installation: *waipu.tv Player* (`custom:waipu-card`, mit `mode: full`, `compact` oder `row`), *Jetzt im TV* (`custom:waipu-channels-card`), *Aufnahmen* (`custom:waipu-recordings-card`) *Programm* als Zeitleiste (`custom:waipu-guide-card`) und *Erinnerungen* (`custom:waipu-reminders-card`). Optionen im [README](https://github.com/KindOfNerdy/ha-waipu#dashboard-karten). Die Karten unten kommen ohne sie aus.
+
 Ein paar direkt anpassbare Karten, nur mit eingebauten Home-Assistant-Kartentypen — keine HACS-Frontend-Cards nötig. Entity-IDs auf deine eigenen anpassen, siehe der Hinweis in [Entities-Referenz](Entities-Referenz). Weitere aufgabenspezifische Beispiele (ein Skript für "die n-te Sendung aus der Vorschau aufnehmen", eine "bereits aufgenommen"-Liste, ein Vorlagen-Dropdown zur Sendungsauswahl per Name) stehen in [Automatisierungen und Skripte](Automatisierungen-und-Skripte).
 
 ## Kompakte Kanalübersicht
@@ -76,7 +78,7 @@ card:
     perform_action: waipu.restart_program
 ```
 
-Braucht die Google-Cast-Entität, siehe [Installation und Einrichtung](Installation-und-Einrichtung).
+Nur Android TV, siehe [Installation und Einrichtung](Installation-und-Einrichtung).
 
 ## Programmdetails mit FSK/Wiederholungs-Kennzeichnung
 
@@ -124,4 +126,7 @@ cards:
   - type: button
     entity: button.waipu_wiedergabe_aufnahmen_offnen_android_tv
     name: Aufnahmen
+  - type: button
+    entity: button.waipu_wiedergabe_mediathek_offnen_android_tv
+    name: Mediathek
 ```

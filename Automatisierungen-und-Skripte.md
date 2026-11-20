@@ -4,7 +4,7 @@
 
 > Die Beispiele unten nutzen Entity-IDs wie `sensor.ard_jetzt` (verlässlich —
 > immer `<sender>_jetzt`/`_danach`) und, wo eine geräte-gruppierte Entity
-> gebraucht wird (media_player, select, die Aufnahme-Sensoren), einen
+> gebraucht wird (media_player, die Aufnahme-Sensoren), einen
 > Platzhalter markiert mit `# passe an deine Entity-ID an` — die echte unter
 > *Entwicklerwerkzeuge → Zustände* nachschauen, siehe den Hinweis in
 > [Entities-Referenz](Entities-Referenz).

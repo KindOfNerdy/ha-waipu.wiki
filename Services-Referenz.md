@@ -12,7 +12,7 @@ Plant eine Cloud-Aufnahme. Braucht ein DVR-fähiges Abo (Perfect / Perfect Plus 
 service: waipu.create_recording
 data:
   station_id: ard          # optional — Standard: der Sender, den diese Integration
-                            # gerade eingestellt hat (media_player/select); dafür muss
+                            # gerade eingestellt hat (media_player); dafür muss
                             # vorher tatsächlich ein Sender darüber gewählt worden sein
   program_id: "67ad0d26-…" # optional, UUID — Standard: aktuell laufendes Programm auf diesem Sender
 ```
@@ -30,7 +30,7 @@ data:
                                 # den diese Integration gerade eingestellt hat
 ```
 
-Kombiniert mit `create_recording` (beide Aufrufe ganz ohne Daten) ist das der komplette "spontan nur ein paar Minuten von dem, was gerade läuft, mitschneiden"-Workflow — keine ID-Suche für beide Schritte nötig, solange der Sender über diese Integration eingestellt wurde (media_player/select). Siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte) für ein durchgespieltes Beispiel.
+Kombiniert mit `create_recording` (beide Aufrufe ganz ohne Daten) ist das der komplette "spontan nur ein paar Minuten von dem, was gerade läuft, mitschneiden"-Workflow — keine ID-Suche für beide Schritte nötig, solange der Sender über diese Integration eingestellt wurde (media_player). Siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte) für ein durchgespieltes Beispiel.
 
 ## `waipu.delete_recording`
 
@@ -95,7 +95,7 @@ data:
 
 ## `waipu.restart_program`
 
-Startet die gerade am Android TV laufende Live-Sendung von vorn — das „Restart“ von waipu. Braucht die Google-Cast-Entität des Fernsehers (*Konfigurieren → Android TV*). Manche Sendungen erlauben das nicht (waipu verbietet dort das Spulen, z. B. bei ProSieben/SAT.1) — dann bricht der Aufruf mit einer Meldung ab; das Attribut `restart_available` der waipu-Wiedergabe sagt es vorher.
+Startet die gerade am Android TV laufende Live-Sendung von vorn — das „Restart“ von waipu. Nur Android TV; die Google-Cast-Entität ist dafür nicht nötig. Manche Sendungen erlauben das nicht (waipu verbietet dort das Spulen, z. B. bei ProSieben/SAT.1) — dann bricht der Aufruf mit einer Meldung ab; das Attribut `restart_available` der waipu-Wiedergabe sagt es vorher.
 
 ```yaml
 service: waipu.restart_program
@@ -103,3 +103,30 @@ service: waipu.restart_program
 
 Aufnahmen und waiputhek-Filme brauchen dafür keinen Service: im Fortschrittsbalken der waipu-Wiedergabe ganz nach links ziehen (in Automatisierungen: `media_player.media_seek` mit `seek_position: 0`).
 
+## `waipu.add_reminder`
+
+Erinnern und umschalten: ein paar Minuten vorher ein Push an die Ziele aus den Optionen, zu Beginn schaltet der Fernseher auf den Sender. Drei Arten:
+
+- **eine Sendung** — `station_id` + `program_id`; danach ist die Erinnerung weg
+- **jede Folge einer Serie** — dazu `series: true`; gilt für die Folgen auf diesem Sender, soweit das Programm reicht
+- **Zeitplan** — `station_id` + `time` (+ `days`, leer = jeden Tag); mit `once: true` nur beim nächsten Mal, danach aus
+
+`switch: false` erinnert nur und lässt den Fernseher, wo er ist. Gibt die angelegte Erinnerung zurück (`response_variable`). Dieselbe Erinnerung zweimal anzulegen ergibt keine zweite.
+
+```yaml
+service: waipu.add_reminder
+data:
+  station_id: zdf
+  time: "19:00"
+  days: [mon, tue, wed, thu, fri]
+```
+
+Im Push stehen *Nicht umschalten* (nur dieses Mal) und *Nicht mehr erinnern* (bei Serie und Zeitplan). Für eigene Automationen feuert das Ereignis `waipu_reminder` mit `phase` (`upcoming` beim Vorlauf, `start` zu Beginn), `reminder_id`, `kind` (`program`/`series`/`schedule`), `station_id`, `station`, `title`, `program_id`, `start` und `switch`.
+
+## `waipu.update_reminder`
+
+Schaltet eine Erinnerung an oder aus (`enabled`), ändert *Zu Beginn umschalten* (`switch`) oder lässt das nächste Mal aus (`skip_next: true`, zurück mit `false`). Die `reminder_id` steht im Attribut `reminders` des Sensors *Erinnerungen*.
+
+## `waipu.remove_reminder`
+
+Löscht eine Erinnerung (`reminder_id`).

@@ -9,10 +9,12 @@
 - **API breakage.** waipu has blocked older app versions server-side more than once. If the integration suddenly returns nothing (stations, EPG, or recordings all empty), check for an update to this integration before assuming something else is wrong.
 - **Cloud DVR features need the right subscription.** Recording buttons/sensors/the calendar only appear for Perfect, Perfect Plus, or O2 TV L/XL — detected from your subscription's name server-side, not something you can override locally.
 - **Android TV app-state detection is one-directional in what it can tell you.** `current_activity` (used to derive the media_player's state, see [Entities Reference](Entities-Reference)) only reveals whether waipu is the foreground app — never which channel. Configure the TV's Google Cast entity to see what's actually playing.
-- **What Google Cast can't tell.** Ads aren't visible (the program and position just keep running). The same title on several channels at once (regional programs) keeps the current channel rather than guessing. The waiputhek is recognized but can't be opened from HA — no link is known.
+- **What Google Cast can't tell.** Ads aren't visible (the program and position just keep running). The same title on several channels at once (regional programs) keeps the current channel rather than guessing. The waiputhek is recognized and opens as a source; HA can't start a specific movie, though.
 - **Seeking/restart is up to waipu per program.** Where a program forbids seeking (often on private channels live), waipu ignores it and the TV shows "Spulen nicht verfügbar" (seeking not available); `restart_available` is then `false`. Seeking in recordings always worked in testing.
 
 ## Common issues
+
+**A device suddenly got signed out of waipu.** waipu keeps at most five sign-ins per account; each new one pushes out the oldest (list in the account under *Devices*). Home Assistant signs in again with the stored password by itself after being pushed out, pushing out the then-oldest device in turn. Remove entries you no longer use there (old browsers, earlier setups of the integration).
 
 **Android TV channel switching does nothing.** Check that the waipu app on the TV is up to date and the configured Android TV remote entity is reachable (state not `unavailable`). To test, send `remote.turn_on` with `activity: waipu://tv?id=zdf` to the remote entity under *Developer Tools → Actions* — if that doesn't switch to ZDF, the issue is the TV/app, not this integration.
 

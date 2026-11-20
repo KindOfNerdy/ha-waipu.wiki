@@ -12,7 +12,7 @@ Schedules a cloud recording. Requires a DVR-enabled subscription (Perfect / Perf
 service: waipu.create_recording
 data:
   station_id: ard          # optional — defaults to the channel this integration
-                            # currently has tuned (media_player/select); requires
+                            # currently has tuned (media_player); requires
                             # a channel to have actually been selected that way
   program_id: "67ad0d26-…" # optional UUID — defaults to whatever's currently airing on that station
 ```
@@ -30,7 +30,7 @@ data:
                                 # on the channel this integration currently has tuned
 ```
 
-Combined with `create_recording` (both calls with no data at all), this is the whole "spontaneously record just a few minutes of whatever's on right now" workflow — no id lookups needed for either step, as long as the channel was tuned to via this integration (media_player/select). See [Automations and Scripts](Automations-and-Scripts) for a worked example.
+Combined with `create_recording` (both calls with no data at all), this is the whole "spontaneously record just a few minutes of whatever's on right now" workflow — no id lookups needed for either step, as long as the channel was tuned to via this integration (media_player). See [Automations and Scripts](Automations-and-Scripts) for a worked example.
 
 ## `waipu.delete_recording`
 
@@ -95,7 +95,7 @@ data:
 
 ## `waipu.restart_program`
 
-Starts the live program currently on the Android TV over from its beginning — waipu's "restart". Needs the TV's Google Cast entity (*Configure → Android TV*). Some programs don't allow it (waipu forbids seeking there, e.g. on ProSieben/SAT.1) — the call then fails with a message; the waipu player's `restart_available` attribute tells beforehand.
+Starts the live program currently on the Android TV over from its beginning — waipu's "restart". Android TV only; the Google Cast entity isn't needed for it. Some programs don't allow it (waipu forbids seeking there, e.g. on ProSieben/SAT.1) — the call then fails with a message; the waipu player's `restart_available` attribute tells beforehand.
 
 ```yaml
 service: waipu.restart_program
@@ -103,3 +103,30 @@ service: waipu.restart_program
 
 Recordings and waiputhek movies don't need a service for this: drag the waipu player's progress bar all the way to the left (in automations: `media_player.media_seek` with `seek_position: 0`).
 
+## `waipu.add_reminder`
+
+Remind and switch: a push to the targets from the options a few minutes before, and at the start the TV switches to the channel. Three kinds:
+
+- **one program** — `station_id` + `program_id`; the reminder is gone afterwards
+- **every episode of a series** — add `series: true`; covers the episodes on that channel as far as the guide reaches
+- **schedule** — `station_id` + `time` (+ `days`, empty = every day); with `once: true` only the next time, then off
+
+`switch: false` only reminds and leaves the TV where it is. Returns the reminder (`response_variable`). Adding the same reminder twice doesn't make a second one.
+
+```yaml
+service: waipu.add_reminder
+data:
+  station_id: zdf
+  time: "19:00"
+  days: [mon, tue, wed, thu, fri]
+```
+
+The push offers *Don't switch* (this time only) and *Stop reminding* (series and schedules). For your own automations the `waipu_reminder` event fires with `phase` (`upcoming` at the lead time, `start` at the start), `reminder_id`, `kind` (`program`/`series`/`schedule`), `station_id`, `station`, `title`, `program_id`, `start` and `switch`.
+
+## `waipu.update_reminder`
+
+Turns a reminder on or off (`enabled`), changes *Switch at start* (`switch`) or skips the next time (`skip_next: true`, back with `false`). The `reminder_id` is in the `reminders` attribute of the *Reminders* sensor.
+
+## `waipu.remove_reminder`
+
+Deletes a reminder (`reminder_id`).

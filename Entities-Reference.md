@@ -52,14 +52,14 @@ TV playback control — one set per config entry, regardless of how many channel
 Not a real player — waipu streams are Widevine-DRM-protected, so HA can't play them. This is a *control surface* that proxies actions to whichever TV is configured.
 
 - **Media browser** ("Browse media"): *Recordings* folder (every playable recording, series with several episodes as subfolders; Android TV with a DVR subscription only) *Channels* and *TV guide* (running and upcoming programs per channel; running plays live, upcoming offers details on the TV, record episode/series, or cancel recording / stop series recording). Tapping plays or switches, see [Android TV Channel Switching](Android-TV-Channel-Switching).
-- **`source_list`** — the waipu app's sections: **Live TV**, **Recordings**, **EPG** (Android TV; on Apple TV just *Live TV*, which opens the app). **`select_source`** jumps straight to that section; channels are picked via the media browser or `play_media`. A channel name as source still works (for automations from before 1.8).
+- **`source_list`** — the waipu app's sections: **Live TV**, **Recordings**, **EPG** (on the tuned channel), **Media library** (Android TV; on Apple TV just *Live TV*, which opens the app). **`select_source`** jumps straight to that section; channels are picked via the media browser or `play_media`. A channel name as source still works (for automations from before 1.8).
 - **`turn_on`** restores whichever channel was selected before the last `turn_off`. **`turn_off`** turns off the real TV.
 - **Volume up/down/mute**: forwarded to the real TV. On Apple TV, volume level and mute state are also read back from it. On Android TV there's no absolute level, only discrete keys.
 - **Next-track / previous-track (skip icons)**, Android TV only: next/previous channel in your channel list, wrapping around at the end. See [Android TV Channel Switching](Android-TV-Channel-Switching).
-- **Pause/play** (Android TV): via the Google Cast entity if configured, otherwise the remote's play/pause key. Not offered for a live program waipu doesn't let you pause. **Seek** in recordings and waiputhek movies (Cast; recordings also without it, via a deep link). `state` is `paused` while waipu is paused (Cast only).
+- **Pause/play** (Android TV): via the Google Cast entity if configured, otherwise the remote's play/pause key. Not offered for a live program waipu doesn't let you pause. **Seek** in recordings and waiputhek movies (Cast; recordings also without it, via a deep link) and live within the running program (`media_seek` with a Unix time; from "now" on it's live again; via a deep link, no Cast needed). `state` is `paused` while waipu is paused (Cast only).
 - **`state`** is read live from the real TV entity — turning it off some other way (its own remote, another automation, HDMI-CEC, ...) is reflected here too. On Android TV, `state`/source/media info also follow the `androidtv_remote` entity's own `current_activity` attribute: opening waipu some other way turns `state` to `playing`, and switching away to a different app (Netflix, ...) clears it back to `idle` — this only detects *that* waipu is open, never *which* channel.
 
-Attributes: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (of whatever's presumed to be showing), `target_apple_tv`/`target_android_tv` (whichever is configured), `channels` (your channel list as `{id, name, logo}` in next/previous order — for dashboard cards with a channel picker; not stored in history). With the Google Cast entity also `restart_available` (live: whether [`waipu.restart_program`](Services-Reference#waipurestart_program) is allowed for the running program), `timeshift_minutes` (live, paused or restarted: how far behind live), and for a recording `recording_id` and `recording_station_id`; `media_position`/`media_duration` for recordings and waiputhek movies.
+Attributes: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title` (of whatever's presumed to be showing), `target_apple_tv`/`target_android_tv` (whichever is configured), `recordable` (live: whether the running program can be recorded — plan, channel and program allow it), `channels` (your channel list as `{id, name, logo}` in next/previous order — for dashboard cards with a channel picker; not stored in history). On Android TV also `restart_available` (live: whether [`waipu.restart_program`](Services-Reference#waipurestart_program) is allowed for the running program). `timeshift_minutes` / `timeshift_seconds` (live after a pause, restart or jump: how far behind live; pauses only via Cast). With the Google Cast entity also for a recording `recording_id` and `recording_station_id`; `media_position`/`media_duration` for recordings and waiputhek movies.
 
 #### What's playing (Google Cast)
 
@@ -76,9 +76,13 @@ It follows within a second or two. A recording played from HA shows up immediate
 
 ### Android TV shortcut buttons
 
-Only created once an **Android TV remote entity** is configured — three buttons that jump to the app's live-TV view (`waipu://tv`), the EPG (`waipu://epg`), and recordings (`waipu://recordings`).
+Only created once an **Android TV remote entity** is configured — four buttons that jump to the app's live-TV view, the EPG (on the tuned channel), recordings and the media library — the same sections as the media_player's sources.
 
 Handy for a dashboard that flips between sections at a tap, without waiting for anything to finish loading in between — for a specific channel or recording there are the services, see [Android TV Channel Switching](Android-TV-Channel-Switching).
+
+### Reminders
+
+State: when the next reminder starts (timestamp). Attributes: `reminders` — every reminder with `id`, `kind` (`program`/`series`/`schedule`), channel, title or time and weekdays, `switch`, `enabled` and `next`; `upcoming` — the coming starts, with `skipped` when the next time is skipped. See [`waipu.add_reminder`](Services-Reference#waipuadd_reminder).
 
 ## Device: waipu Aufnahmen
 
@@ -96,10 +100,12 @@ The entity's own attributes (reflecting the same next/current recording as `even
 
 `series_id` is `None` unless the next/current recording is part of a series — it's what `waipu.delete_serial_recording` needs, see below.
 
-### Two recording-count sensors
+### Recording sensors
 
-- **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, position_percentage, image, recording_id, series_id}]`, newest first — only recordings waipu marks as new that you can already watch (finished or currently recording) — scheduled ones don't count. `status` is one of `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — filter on it (or on the watched-status booleans) to build custom lists, see [Automations and Scripts](Automations-and-Scripts). `recording_id` works with `waipu.delete_recording`/`waipu.stop_recording`/`waipu.play_recording_on_android_tv`, `position_percentage` is the watch progress in percent, `series_id` (may be `None`) with `waipu.delete_serial_recording`.
+- **Unwatched recordings** — state: count. Attribute `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, position_percentage, image, station_id, recording_id, series_id}]`, newest first — only recordings waipu marks as new that you can already watch (finished or currently recording) — scheduled ones don't count. `status` is one of `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — filter on it (or on the watched-status booleans) to build custom lists, see [Automations and Scripts](Automations-and-Scripts). `recording_id` works with `waipu.delete_recording`/`waipu.stop_recording`/`waipu.play_recording_on_android_tv`, `position_percentage` is the watch progress in percent, `series_id` (may be `None`) with `waipu.delete_serial_recording`.
 - **Total recordings** — state: count. Attributes: `by_status` (a count per `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus the same `recordings` field shape as above — but unfiltered (every recording, any status or watched state). Its `is_new` follows the same rule as the counter: scheduled or failed recordings are never new.
+
+- **Free recording space** — state: hours that can still be recorded (as the app shows it). Attributes: `used_hours`, `finished_recordings`, `lost_recordings`. Unavailable while waipu doesn't return the summary.
 
 ### Serial (series) recordings
 

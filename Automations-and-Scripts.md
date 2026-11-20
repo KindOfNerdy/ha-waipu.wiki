@@ -4,8 +4,8 @@
 
 > Examples below use entity ids like `sensor.ard_jetzt` (reliable — always
 > `<station>_jetzt`/`_danach`) and, where a device-grouped entity is
-> needed (media_player, select, the recording sensors), a placeholder
-> marked `# passe an deine Entity-ID an` — check *Developer Tools → States*
+> needed (media_player, the recording sensors), a placeholder
+> marked `# adjust to your entity id` — check *Developer Tools → States*
 > for yours, see the note in [Entities Reference](Entities-Reference).
 
 ## Recording a quick, spontaneous clip
@@ -147,7 +147,7 @@ automation:
   - alias: "waipu: neue Aufnahme fertig"
     trigger:
       - platform: state
-        entity_id: sensor.waipu_aufnahmen_neue_aufnahmen   # passe an deine Entity-ID an
+        entity_id: sensor.waipu_aufnahmen_neue_aufnahmen   # adjust to your entity id
     condition:
       - condition: template
         value_template: "{{ trigger.to_state.state | int > trigger.from_state.state | int }}"

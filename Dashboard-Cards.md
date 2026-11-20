@@ -2,6 +2,8 @@
 
 🇩🇪 [Deutsch](Dashboard-Karten)
 
+**Easiest: the built-in cards.** Since 2.3.0 the integration comes with five cards of its own, nothing extra to install: *waipu.tv Player* (`custom:waipu-card`, with `mode: full`, `compact` or `row`), *Now on TV* (`custom:waipu-channels-card`), *Recordings* (`custom:waipu-recordings-card`) the *TV guide* as a timeline (`custom:waipu-guide-card`) and *Reminders* (`custom:waipu-reminders-card`). Options in the [README](https://github.com/KindOfNerdy/ha-waipu/blob/main/README.en.md#dashboard-cards). The cards below work without them.
+
 A handful of ready-to-adjust cards using only built-in Home Assistant card types — no HACS frontend cards required. Swap the entity ids for your own, see the note in [Entities Reference](Entities-Reference). More task-specific examples (a "record the Nth upcoming program" script, an "already recorded" list, a template dropdown to pick a program by name) live in [Automations and Scripts](Automations-and-Scripts).
 
 ## Compact channel overview
@@ -76,7 +78,7 @@ card:
     perform_action: waipu.restart_program
 ```
 
-Needs the Google Cast entity, see [Installation and Setup](Installation-and-Setup).
+Android TV only, see [Installation and Setup](Installation-and-Setup).
 
 ## Program details with FSK / rerun flag
 
@@ -124,4 +126,7 @@ cards:
   - type: button
     entity: button.waipu_wiedergabe_aufnahmen_offnen_android_tv
     name: Recordings
+  - type: button
+    entity: button.waipu_wiedergabe_mediathek_offnen_android_tv
+    name: Media library
 ```

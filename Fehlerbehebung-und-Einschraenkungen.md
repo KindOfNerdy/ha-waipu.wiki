@@ -9,10 +9,12 @@
 - **API-Änderungen.** waipu hat serverseitig schon mehrfach ältere App-Versionen blockiert. Liefert die Integration plötzlich nichts mehr (Sender, EPG oder Aufnahmen alle leer), zuerst nach einem Update dieser Integration schauen, bevor man etwas anderes vermutet.
 - **Cloud-DVR-Funktionen brauchen das passende Abo.** Aufnahme-Buttons/Sensoren/der Kalender erscheinen nur bei Perfect, Perfect Plus oder O2 TV L/XL — serverseitig am Abo-Namen erkannt, nicht lokal überschreibbar.
 - **Die Android-TV-App-Zustandserkennung kann nur eine Richtung erkennen.** `current_activity` (genutzt, um den Zustand des media_players abzuleiten, siehe [Entities-Referenz](Entities-Referenz)) zeigt nur, ob waipu die Vordergrund-App ist — nie welcher Sender. Was wirklich läuft, zeigt die Google-Cast-Entität des Fernsehers, wenn du sie einrichtest.
-- **Was Google Cast nicht verrät.** Werbung ist nicht erkennbar (Sendung und Position laufen einfach weiter). Läuft derselbe Titel gleichzeitig auf mehreren Sendern (Regionalprogramme), bleibt der aktuelle Sender stehen statt zu raten. Die waiputhek wird erkannt, lässt sich aber nicht aus HA öffnen — es ist kein Link bekannt.
+- **Was Google Cast nicht verrät.** Werbung ist nicht erkennbar (Sendung und Position laufen einfach weiter). Läuft derselbe Titel gleichzeitig auf mehreren Sendern (Regionalprogramme), bleibt der aktuelle Sender stehen statt zu raten. Die waiputhek wird erkannt und lässt sich als Quelle öffnen; einen bestimmten Film kann HA aber nicht starten.
 - **Spulen und „von vorn“ entscheidet waipu pro Sendung.** Verbietet eine Sendung das Spulen (live oft bei Privatsendern), ignoriert waipu den Sprung, und am Fernseher erscheint „Spulen nicht verfügbar“; `restart_available` ist dann `false`. Aufnahmen ließen sich im Test immer spulen.
 
 ## Häufige Probleme
+
+**Ein Gerät ist plötzlich bei waipu abgemeldet.** waipu hält höchstens fünf Anmeldungen pro Konto; jede neue verdrängt die älteste (Liste im Konto unter *Geräte*). Home Assistant meldet sich nach dem Verdrängen mit dem gespeicherten Passwort selbst wieder an und verdrängt dabei seinerseits das älteste Gerät. Nicht mehr genutzte Einträge (alte Browser, frühere Einrichtungen der Integration) dort entfernen.
 
 **Android-TV-Senderwechsel macht nichts.** Prüfen, ob die waipu-App auf dem Fernseher aktuell ist und die konfigurierte Android-TV-remote-Entity erreichbar ist (Zustand nicht `unavailable`). Zum Testen unter *Entwicklerwerkzeuge → Aktionen* `remote.turn_on` mit `activity: waipu://tv?id=zdf` an die remote-Entity schicken — schaltet das nicht auf ZDF, liegt es am Fernseher/der App, nicht an dieser Integration.
 
