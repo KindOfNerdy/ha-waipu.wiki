@@ -8,11 +8,9 @@ Die waipu-App für Android TV versteht eigene Links, mit denen man sie direkt au
 
 Alle Wege landen direkt auf dem gewünschten Sender:
 
-- Das **Sender-Auswahl-Menü** (`select`) nutzen.
 - **Medien-Browser** am media_player („Medien durchsuchen“), Ordner **Sender**: antippen schaltet um.
 - **Weiter-/Zurück-Taste** (Skip-Symbole) der [media_player-Karte](Entities-Referenz): nächster bzw. vorheriger Sender aus deiner Senderliste (also aus der *Senderauswahl* in den Optionen). Am Ende der Liste geht es wieder von vorn los.
-- **Service** [`waipu.switch_channel_on_android_tv`](Services-Referenz) mit der waipu-Sender-ID, z. B. `swr_bw`. Funktioniert auch für Sender, die in HA gar nicht als Entity angelegt sind.
-- **Service** [`waipu.launch_on_android_tv`](Services-Referenz) mit optionaler Sender-ID.
+- In Automationen und Skripten **`media_player.play_media`** am waipu-media_player mit `media_content_type: channel` und der waipu-Sender-ID, z. B. `swr_bw` (Beispiel unter [Automatisierungen und Skripte](Automatisierungen-und-Skripte#zu-einem-sender-springen-per-skript)). Funktioniert auch für Sender, die in HA gar nicht als Entity angelegt sind.
 
 Das Umschalten dauert einen kleinen Moment, weil die App den Sender neu lädt. Die Reihenfolge der Sender oder die gerade aktive Ansicht (alle Sender / Favoriten) in der waipu-App spielt keine Rolle.
 

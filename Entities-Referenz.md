@@ -17,7 +17,7 @@ Ein Satz pro Sender aus der *Senderauswahl* — deine live-Favoriten (Modus *Fav
 
 ### `sensor.<sender>_jetzt`
 
-Zustand: Titel des aktuell laufenden Programms. `entity_picture`: das Vorschaubild der Sendung, sonst das Sender-Logo. Wechselt exakt zur bekannten `stop_time`/`start_time` um, nicht erst beim nächsten Coordinator-Poll (alle 5 Minuten) — ein Timer wird bei jeder EPG-Aktualisierung neu auf diesen Zeitpunkt gesetzt, planmäßige Übergänge landen also pünktlich, auch bei großer [EPG-Cache-Gültigkeit](Installation-und-Einrichtung#optionen-konfigurieren-an-der-integration).
+Zustand: Titel des aktuell laufenden Programms. `entity_picture`: das Vorschaubild der Sendung, sonst das Sender-Logo. Wechselt exakt zur bekannten `stop_time`/`start_time` um, nicht erst beim nächsten Coordinator-Poll (alle 5 Minuten) — ein Timer wird bei jeder EPG-Aktualisierung neu auf diesen Zeitpunkt gesetzt, planmäßige Übergänge landen also pünktlich, auch mit zwischengespeicherten EPG-Daten.
 
 Attribute:
 
@@ -42,7 +42,7 @@ Gleiche Form wie `_jetzt`, für das nächste Programm, plus:
 
 ### Der sender-spezifische Aufnahme-Button
 
-Plant eine Cloud-Aufnahme für das, was gerade auf diesem Sender läuft. Nur bei DVR-fähigem Abo angelegt; nicht verfügbar, wenn gerade nichts läuft oder das Programm `recording_forbidden` ist.
+Plant eine Cloud-Aufnahme für das, was gerade auf diesem Sender läuft. Standardmäßig deaktiviert (unter *Entities* einschalten). Nur bei DVR-fähigem Abo angelegt; nicht verfügbar, wenn gerade nichts läuft oder das Programm `recording_forbidden` ist.
 
 ## Gerät: waipu Wiedergabe
 
@@ -53,7 +53,7 @@ TV-Wiedergabesteuerung — ein Satz pro Konfigurationseintrag, unabhängig davon
 Kein echter Player — waipu-Streams sind Widevine-DRM-geschützt, HA kann sie nicht abspielen. Das ist eine *Steueroberfläche*, die Aktionen an den konfigurierten Fernseher weiterreicht.
 
 - **Medien-Browser** („Medien durchsuchen“): Ordner *Aufnahmen* (alle abspielbaren Aufnahmen, Serien mit mehreren Folgen als Unterordner; nur Android TV mit DVR-Abo) *Sender* und *Programm* (laufende und kommende Sendungen pro Sender; laufende spielt live, kommende bietet Details am TV, Folge/Serie aufnehmen bzw. Aufnahme abbrechen / Serien-Aufnahme beenden). Antippen spielt ab bzw. schaltet um, siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel).
-- **`source_list`** — die Bereiche der waipu-App: **Live-TV**, **Aufnahmen**, **EPG** (Android TV; auf Apple TV nur *Live-TV*, das die App öffnet). **`select_source`** springt direkt in den Bereich; Sender wählt man über den Medien-Browser oder das Sender-Auswahl-Menü. Ein Sendername als Quelle funktioniert weiterhin (für Automatisierungen aus Versionen vor 1.8).
+- **`source_list`** — die Bereiche der waipu-App: **Live-TV**, **Aufnahmen**, **EPG** (Android TV; auf Apple TV nur *Live-TV*, das die App öffnet). **`select_source`** springt direkt in den Bereich; Sender wählt man über den Medien-Browser oder `play_media`. Ein Sendername als Quelle funktioniert weiterhin (für Automatisierungen aus Versionen vor 1.8).
 - **`turn_on`** stellt den Sender wieder her, der vor dem letzten `turn_off` gewählt war. **`turn_off`** schaltet den echten Fernseher aus.
 - **Lautstärke rauf/runter/stumm**: an den echten Fernseher weitergereicht. Auf Apple TV werden Lautstärke-Pegel und Stumm-Status auch von dort zurückgelesen. Auf Android TV gibt es keinen absoluten Pegel, nur diskrete Tasten.
 - **Weiter-/Zurück-Taste (Skip-Symbole)**, nur Android TV: nächster/vorheriger Sender aus deiner Senderliste, am Ende geht es wieder von vorn los. Siehe [Android-TV-Senderwechsel](Android-TV-Senderwechsel).
@@ -74,10 +74,6 @@ Attribute: `station_id`, `program_id`, `start_time`, `stop_time`, `episode_title
 | ein Film aus der waiputhek | *Mediathek* | Titel, Bild, Fortschrittsbalken |
 
 Das folgt innerhalb von ein bis zwei Sekunden. Eine aus HA gestartete Aufnahme erscheint sofort, ohne auf Cast zu warten. Werbung sieht Cast nicht — während eines Werbeblocks meldet es die Sendung, und die Position zählt weiter.
-
-### Die Sender-Select-Entity
-
-Ein reines Sender-Dropdown, unabhängig von "steuert den ganzen Fernseher" — praktisch, wenn dein Dashboard schon den nativen media_player des Fernsehers für Ein/Aus, Lautstärke und andere Apps wie Netflix nutzt, und du nur eine leichtgewichtige Möglichkeit willst, daneben zu einem waipu-Sender zu springen. Teilt sich den "aktuell eingestellter Sender"-Zustand mit der media_player-Entity oben — beide aktualisieren sich gegenseitig, inklusive des oben beschriebenen Zurücksetzens bei App-Wechsel auf Android TV.
 
 ### Android-TV-Shortcut-Buttons
 
@@ -103,7 +99,7 @@ Die eigenen Attribute der Entity (spiegeln dieselbe nächste/aktuelle Aufnahme w
 
 ### Zwei Aufnahme-Zähler-Sensoren
 
-- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, position_percentage, recording_id, series_id}]`, neueste zuerst — nur Aufnahmen, die waipu als neu markiert und die man schon ansehen kann (fertig oder gerade laufend) — geplante zählen nicht. `status` ist eins von `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — danach (oder nach den Angesehen-Booleans) filtern, um eigene Listen zu bauen, siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). `recording_id` funktioniert mit `waipu.delete_recording`/`waipu.stop_recording`/`waipu.play_recording_on_android_tv`, `position_percentage` ist der Schaufortschritt in Prozent, `series_id` (kann `None` sein) mit `waipu.delete_serial_recording`.
+- **Ungesehene Aufnahmen** — Zustand: Anzahl. Attribut `recordings`: `[{title, episode_title, date, status, is_new, fully_watched, partially_watched, position_percentage, image, recording_id, series_id}]`, neueste zuerst — nur Aufnahmen, die waipu als neu markiert und die man schon ansehen kann (fertig oder gerade laufend) — geplante zählen nicht. `status` ist eins von `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED` — danach (oder nach den Angesehen-Booleans) filtern, um eigene Listen zu bauen, siehe [Automatisierungen und Skripte](Automatisierungen-und-Skripte). `recording_id` funktioniert mit `waipu.delete_recording`/`waipu.stop_recording`/`waipu.play_recording_on_android_tv`, `position_percentage` ist der Schaufortschritt in Prozent, `series_id` (kann `None` sein) mit `waipu.delete_serial_recording`.
 - **Aufnahmen gesamt** — Zustand: Anzahl. Attribute: `by_status` (Anzahl pro `SCHEDULED`/`RECORDING`/`FINISHED`/`FAILED`), plus dieselbe `recordings`-Feldform wie oben — aber ungefiltert (jede Aufnahme, egal welcher Status oder Angesehen-Zustand). Sein `is_new` folgt derselben Regel wie der Zähler: geplante oder fehlgeschlagene Aufnahmen sind nie neu.
 
 ### Serien-Aufnahmen

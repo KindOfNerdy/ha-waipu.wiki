@@ -10,7 +10,7 @@
 
 ## Recording a quick, spontaneous clip
 
-`waipu.create_recording` and `waipu.stop_recording` both work with **no data at all** — each defaults to whatever channel this integration currently has tuned (`media_player`/the select entity), so this is genuinely zero-lookup: tune to a channel, hit record, hit stop again a few minutes later, done.
+`waipu.create_recording` and `waipu.stop_recording` both work with **no data at all** — each defaults to whatever channel this integration currently has tuned (`media_player`), so this is genuinely zero-lookup: tune to a channel, hit record, hit stop again a few minutes later, done.
 
 ```yaml
 script:
@@ -37,7 +37,7 @@ script:
       - service: waipu.stop_recording
 ```
 
-Both services fall back to the ordinary explicit `station_id`/`recording_id` if you pass them — this is purely an optional shortcut for whatever's currently on. Requires the channel to actually have been selected *through* this integration (media_player `select_source` or the select entity) — switching channels some other way (the TV's own remote) isn't visible to us, see [Entities Reference](Entities-Reference).
+Both services fall back to the ordinary explicit `station_id`/`recording_id` if you pass them — this is purely an optional shortcut for whatever's currently on. Requires the channel to actually have been selected *through* this integration (through the media_player) — switching channels some other way (the TV's own remote) isn't visible to us, see [Entities Reference](Entities-Reference).
 
 ## Recording something later today (not just "now")
 
@@ -194,7 +194,7 @@ content: >-
 
 The recordings calendar (`calendar.waipu_aufnahmen`) lists every recording too, any status — a standard calendar card browsed to a past date shows the same thing without templating, just one month at a time instead of a flat list.
 
-**Jumping straight to the recordings screen on the TV itself:** on Android TV, `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` does exactly that (link `waipu://recordings`) — see [Entities Reference](Entities-Reference#android-tv-shortcut-buttons). Apple TV knows no such links (see [Troubleshooting and Limitations](Troubleshooting-and-Limitations)) — `waipu.launch_on_apple_tv` only opens the app to wherever it last was.
+**Jumping straight to the recordings screen on the TV itself:** on Android TV, `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` does exactly that (link `waipu://recordings`) — see [Entities Reference](Entities-Reference#android-tv-shortcut-buttons). Apple TV knows no such links (see [Troubleshooting and Limitations](Troubleshooting-and-Limitations)) — turning on the media_player only opens the app to wherever it last was.
 
 ## Playing a recording on the TV
 
@@ -222,22 +222,21 @@ For a "Resume" vs. "Play" label, use `position_percentage` from the same list: `
 
 ## Jump to a channel from a script
 
-Using the select entity keeps this independent of whether Apple TV or Android TV is configured, and independent of whatever's already showing on the media_player:
+`media_player.play_media` with the waipu station id — also works for channels without an HA entity. On Apple TV it just opens the app.
 
 ```yaml
 script:
   waipu_watch:
     alias: "waipu: Sender schauen"
     fields:
-      channel:
-        description: Anzeigename des Senders, genau wie im Dropdown
-        example: "Das Erste"
+      station_id:
+        description: waipu station id, e.g. from the media_player's station_id attribute
+        example: "zdf"
     sequence:
-      - service: select.select_option
+      - action: media_player.play_media
         target:
-          entity_id: select.waipu_wiedergabe_sender_wahlen   # passe an deine Entity-ID an
+          entity_id: media_player.waipu_wiedergabe   # adjust to your entity id
         data:
-          option: "{{ channel }}"
+          media_content_type: channel
+          media_content_id: "{{ station_id }}"
 ```
-
-`media_player.play_media` on the media_player entity with `media_content_type: channel` and the station id (e.g. `zdf`) works the same way.

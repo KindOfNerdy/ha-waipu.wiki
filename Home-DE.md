@@ -18,8 +18,8 @@ Inoffizielle Home-Assistant-Integration für [waipu.tv](https://www.waipu.tv/). 
 
 Jede Entity landet auf einem von drei Geräten:
 
-- **waipu Senderübersicht** — ein Entity-Satz pro ausgewähltem Sender (Jetzt-/Danach-Programm-Sensoren, ein "aktuelles Programm aufnehmen"-Button).
-- **waipu Wiedergabe** — TV-Wiedergabesteuerung: der media_player, das reine Sender-Select, und die Android-TV-exklusiven Shortcut-Buttons.
+- **waipu Senderübersicht** — ein Entity-Satz pro ausgewähltem Sender (Jetzt-/Danach-Programm-Sensoren, ein "aktuelles Programm aufnehmen"-Button, standardmäßig deaktiviert).
+- **waipu Wiedergabe** — TV-Wiedergabesteuerung: der media_player und die Android-TV-exklusiven Shortcut-Buttons.
 - **waipu Aufnahmen** — Aufnahme-Verwaltung: der Aufnahmen-Kalender und die zwei Aufnahme-Zähler-Sensoren. Nur bei DVR-fähigem Abo.
 
 ## Nicht mit waipu.tv / Exaring AG verbunden

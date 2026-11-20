@@ -65,36 +65,6 @@ data:
 
 Looks up the currently active rule for that `series_id` internally (there's no need to know the rule's own id — created by `create_serial_recording`, never exposed elsewhere).
 
-## `waipu.launch_on_apple_tv`
-
-Opens the waipu app on the Apple TV configured in the integration options. App launch only — no channel links are known for the tvOS app, see [Troubleshooting and Limitations](Troubleshooting-and-Limitations).
-
-```yaml
-service: waipu.launch_on_apple_tv
-```
-
-## `waipu.launch_on_android_tv`
-
-Opens the waipu app on the configured Android TV (via `androidtv_remote`). With `station_id` straight onto that channel, without it via the *waipu app link* from the options.
-
-```yaml
-service: waipu.launch_on_android_tv
-data:
-  station_id: zdf   # optional
-```
-
-## `waipu.switch_channel_on_android_tv`
-
-Switches straight to a channel — whether the TV is off, another app is running, or waipu is already open. Works for every channel in your package, even without an HA entity for it. media_player and channel picker show the new channel afterwards.
-
-```yaml
-service: waipu.switch_channel_on_android_tv
-data:
-  station_id: swr_bw   # required
-```
-
-Details: [Android TV Channel Switching](Android-TV-Channel-Switching).
-
 ## `waipu.open_program_on_android_tv`
 
 Opens an EPG program's detail page on the Android TV — with live TV, restart (for running programs), record and reminder. With `autoplay: true` the program plays directly (live, for a running program).

@@ -8,11 +8,9 @@ The waipu Android TV app understands its own links that send it straight to a sp
 
 Every way lands directly on the channel you want:
 
-- Use the **channel picker** (`select`).
 - **Media browser** on the media_player ("Browse media"), **Channels** folder: tap to switch.
 - **Next/previous button** (skip icons) on the [media_player card](Entities-Reference): next or previous channel in your channel list (the *Channel selection* from the options), wrapping around at the end.
-- **Service** [`waipu.switch_channel_on_android_tv`](Services-Reference) with the waipu station id, e.g. `swr_bw`. Also works for channels that don't have an HA entity.
-- **Service** [`waipu.launch_on_android_tv`](Services-Reference) with an optional station id.
+- In automations and scripts, **`media_player.play_media`** on the waipu media_player with `media_content_type: channel` and the waipu station id, e.g. `swr_bw` (example in [Automations and Scripts](Automations-and-Scripts#jump-to-a-channel-from-a-script)). Also works for channels that don't have an HA entity.
 
 Switching takes a brief moment while the app loads the channel. The channel order or the active view (all channels / favorites) in the waipu app doesn't matter.
 

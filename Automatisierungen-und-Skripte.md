@@ -11,7 +11,7 @@
 
 ## Einen kurzen, spontanen Ausschnitt aufnehmen
 
-`waipu.create_recording` und `waipu.stop_recording` funktionieren beide **ganz ohne Daten** — beide fallen automatisch auf den Sender zurück, den diese Integration gerade eingestellt hat (`media_player`/die Select-Entity). Wirklich ohne jede ID-Suche: Sender wählen, aufnehmen antippen, ein paar Minuten später stoppen antippen, fertig.
+`waipu.create_recording` und `waipu.stop_recording` funktionieren beide **ganz ohne Daten** — beide fallen automatisch auf den Sender zurück, den diese Integration gerade eingestellt hat (`media_player`). Wirklich ohne jede ID-Suche: Sender wählen, aufnehmen antippen, ein paar Minuten später stoppen antippen, fertig.
 
 ```yaml
 script:
@@ -38,7 +38,7 @@ script:
       - service: waipu.stop_recording
 ```
 
-Beide Services akzeptieren weiterhin ganz normal explizites `station_id`/`recording_id`, falls übergeben — das hier ist nur eine optionale Abkürzung für "das, was gerade läuft". Setzt voraus, dass der Sender tatsächlich *über diese Integration* gewählt wurde (media_player `select_source` oder die Select-Entity) — ein Senderwechsel auf anderem Weg (die eigene Fernbedienung des Fernsehers) ist für uns nicht sichtbar, siehe [Entities-Referenz](Entities-Referenz).
+Beide Services akzeptieren weiterhin ganz normal explizites `station_id`/`recording_id`, falls übergeben — das hier ist nur eine optionale Abkürzung für "das, was gerade läuft". Setzt voraus, dass der Sender tatsächlich *über diese Integration* gewählt wurde (über den media_player) — ein Senderwechsel auf anderem Weg (die eigene Fernbedienung des Fernsehers) ist für uns nicht sichtbar, siehe [Entities-Referenz](Entities-Referenz).
 
 ## Eine Sendung für später am Tag aufnehmen (nicht nur "jetzt")
 
@@ -195,7 +195,7 @@ content: >-
 
 Der Aufnahme-Kalender (`calendar.waipu_aufnahmen`) listet ebenfalls jede Aufnahme, egal welchen Status — eine normale Kalenderkarte zeigt dasselbe ohne Vorlage, wenn man in ein vergangenes Datum blättert, nur eben einen Monat auf einmal statt als flache Liste.
 
-**Direkt zur Aufnahmen-Ansicht auf dem Fernseher springen:** Auf Android TV macht genau das `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` (Link `waipu://recordings`) — siehe [Entities-Referenz](Entities-Referenz#android-tv-shortcut-buttons). Apple TV kennt keine solchen Links (siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)) — `waipu.launch_on_apple_tv` öffnet die App nur auf dem letzten Stand.
+**Direkt zur Aufnahmen-Ansicht auf dem Fernseher springen:** Auf Android TV macht genau das `button.waipu_wiedergabe_aufnahmen_offnen_android_tv` (Link `waipu://recordings`) — siehe [Entities-Referenz](Entities-Referenz#android-tv-shortcut-buttons). Apple TV kennt keine solchen Links (siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen)) — das Einschalten des media_players öffnet die App nur auf dem letzten Stand.
 
 ## Aufnahme auf dem Fernseher abspielen
 
@@ -223,22 +223,21 @@ Für eine „Fortsetzen“/„Abspielen“-Beschriftung eignet sich `position_pe
 
 ## Zu einem Sender springen, per Skript
 
-Die Select-Entity zu nutzen macht das unabhängig davon, ob Apple TV oder Android TV konfiguriert ist, und unabhängig davon, was gerade schon auf dem media_player läuft:
+`media_player.play_media` mit der waipu-Sender-ID — funktioniert auch für Sender ohne eigene Entity in HA. Auf Apple TV öffnet es nur die App.
 
 ```yaml
 script:
   waipu_watch:
     alias: "waipu: Sender schauen"
     fields:
-      channel:
-        description: Anzeigename des Senders, genau wie im Dropdown
-        example: "Das Erste"
+      station_id:
+        description: waipu-Sender-ID, z. B. aus dem station_id-Attribut des media_players
+        example: "zdf"
     sequence:
-      - service: select.select_option
+      - action: media_player.play_media
         target:
-          entity_id: select.waipu_wiedergabe_sender_wahlen   # passe an deine Entity-ID an
+          entity_id: media_player.waipu_wiedergabe   # passe an deine Entity-ID an
         data:
-          option: "{{ channel }}"
+          media_content_type: channel
+          media_content_id: "{{ station_id }}"
 ```
-
-`media_player.play_media` an der media_player-Entity mit `media_content_type: channel` und der Sender-ID (z. B. `zdf`) funktioniert genauso.

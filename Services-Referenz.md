@@ -65,36 +65,6 @@ data:
 
 Sucht intern die aktuell aktive Regel für diese `series_id` (die eigene ID der Regel muss man nicht kennen — wird von `create_serial_recording` erzeugt, aber nirgends sonst offengelegt).
 
-## `waipu.launch_on_apple_tv`
-
-Öffnet die waipu-App auf dem in den Integrations-Optionen konfigurierten Apple TV. Nur App-Start — für die tvOS-App sind keine Sender-Links bekannt, siehe [Fehlerbehebung und Einschränkungen](Fehlerbehebung-und-Einschraenkungen).
-
-```yaml
-service: waipu.launch_on_apple_tv
-```
-
-## `waipu.launch_on_android_tv`
-
-Öffnet die waipu-App auf dem konfigurierten Android TV (über `androidtv_remote`). Mit `station_id` direkt auf diesem Sender, ohne mit dem in den Optionen hinterlegten *waipu-App-Link*.
-
-```yaml
-service: waipu.launch_on_android_tv
-data:
-  station_id: zdf   # optional
-```
-
-## `waipu.switch_channel_on_android_tv`
-
-Schaltet direkt auf einen Sender um — egal ob der Fernseher aus ist, eine andere App läuft oder waipu schon offen ist. Funktioniert für jeden Sender deines Pakets, auch wenn er in HA nicht als Entity angelegt ist. media_player und Sender-Auswahl-Menü zeigen danach den neuen Sender an.
-
-```yaml
-service: waipu.switch_channel_on_android_tv
-data:
-  station_id: swr_bw   # erforderlich
-```
-
-Details: [Android-TV-Senderwechsel](Android-TV-Senderwechsel).
-
 ## `waipu.open_program_on_android_tv`
 
 Öffnet die Detailseite einer Sendung aus dem EPG auf dem Android TV — dort gibt es Live sehen, Restart (bei laufenden Sendungen), Aufnehmen und Erinnern. Mit `autoplay: true` startet die Sendung direkt (bei einer laufenden Sendung heißt das live).

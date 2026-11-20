@@ -40,17 +40,16 @@ cards:
     icon: mdi:record-rec
 ```
 
-## Playback control + channel dropdown
+The record button starts disabled: turn it on under *Settings → Devices & services → waipu.tv → Entities*.
+
+## Playback control
 
 ```yaml
-type: vertical-stack
-cards:
-  - type: media-control
-    entity: media_player.waipu_wiedergabe
-  - type: entities
-    entities:
-      - entity: select.waipu_wiedergabe_sender_wahlen
+type: media-control
+entity: media_player.waipu_wiedergabe
 ```
+
+Switch channels via "Browse media" → **Channels** or with next/previous; the source list is in the media_player's more-info dialog.
 
 ## "Restart" button, only when allowed
 

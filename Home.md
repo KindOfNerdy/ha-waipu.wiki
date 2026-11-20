@@ -18,8 +18,8 @@ Unofficial Home Assistant integration for [waipu.tv](https://www.waipu.tv/). The
 
 Every entity lands on one of three devices:
 
-- **waipu Senderübersicht** — one entity set per selected channel (now/next program sensors, a "record current program" button).
-- **waipu Wiedergabe** — TV playback control: the media_player, the plain channel select, and the Android-TV-only shortcut buttons.
+- **waipu Senderübersicht** — one entity set per selected channel (now/next program sensors, a "record current program" button, disabled by default).
+- **waipu Wiedergabe** — TV playback control: the media_player and the Android-TV-only shortcut buttons.
 - **waipu Aufnahmen** — recording management: the recordings calendar and the two recording-count sensors. DVR-enabled subscriptions only.
 
 ## Not affiliated with waipu.tv / Exaring AG

@@ -40,17 +40,16 @@ cards:
     icon: mdi:record-rec
 ```
 
-## Wiedergabe-Steuerung + Sender-Dropdown
+Der Aufnahme-Button ist zunächst deaktiviert: unter *Einstellungen → Geräte & Dienste → waipu.tv → Entities* einschalten.
+
+## Wiedergabe-Steuerung
 
 ```yaml
-type: vertical-stack
-cards:
-  - type: media-control
-    entity: media_player.waipu_wiedergabe
-  - type: entities
-    entities:
-      - entity: select.waipu_wiedergabe_sender_wahlen
+type: media-control
+entity: media_player.waipu_wiedergabe
 ```
+
+Sender wechselst du über „Medien durchsuchen“ → **Sender** oder mit Weiter/Zurück; die Liste der Quellen steht im Detail-Dialog des media_players.
 
 ## „Von vorn“-Knopf, nur wenn erlaubt
 
