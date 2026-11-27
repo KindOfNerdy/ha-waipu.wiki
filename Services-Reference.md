@@ -95,7 +95,7 @@ data:
 
 ## `waipu.restart_program`
 
-Starts the live program currently on the Android TV over from its beginning — waipu's "restart". Android TV only; the Google Cast entity isn't needed for it. Some programs don't allow it (waipu forbids seeking there, e.g. on ProSieben/SAT.1) — the call then fails with a message; the waipu player's `restart_available` attribute tells beforehand.
+Starts the live program currently on the Android TV over from its beginning — waipu's "restart". Android TV only; the ADB entity isn't needed for it. Some programs don't allow it (waipu forbids seeking there, e.g. on ProSieben/SAT.1) — the call then fails with a message; the waipu player's `restart_available` attribute tells beforehand.
 
 ```yaml
 service: waipu.restart_program

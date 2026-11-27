@@ -6,7 +6,7 @@ Unofficial Home Assistant integration for [waipu.tv](https://www.waipu.tv/). The
 
 ## Pages
 
-- **[Installation and Setup](Installation-and-Setup)** — Marketplace/HACS install, the login flow, and every option in *Configure* explained (Apple TV, Android TV, Google Cast, visible channels, ...).
+- **[Installation and Setup](Installation-and-Setup)** — Marketplace/HACS install, the login flow, and every option in *Configure* explained (Apple TV, Android TV, ADB entity, visible channels, ...).
 - **[Entities Reference](Entities-Reference)** — every entity this integration creates, grouped by device, with all attributes.
 - **[Services Reference](Services-Reference)** — all eleven `waipu.*` services with example calls, including reminders that switch the TV.
 - **[Android TV Channel Switching](Android-TV-Channel-Switching)** — switching channels and playing recordings directly on the TV.

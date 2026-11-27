@@ -6,7 +6,7 @@ Inoffizielle Home-Assistant-Integration für [waipu.tv](https://www.waipu.tv/). 
 
 ## Seiten
 
-- **[Installation und Einrichtung](Installation-und-Einrichtung)** — Marketplace-/HACS-Installation, der Login-Ablauf, und jede Option in *Konfigurieren* erklärt (Apple TV, Android TV, Google Cast, sichtbare Sender, ...).
+- **[Installation und Einrichtung](Installation-und-Einrichtung)** — Marketplace-/HACS-Installation, der Login-Ablauf, und jede Option in *Konfigurieren* erklärt (Apple TV, Android TV, ADB-Entität, sichtbare Sender, ...).
 - **[Entities-Referenz](Entities-Referenz)** — jede Entity, die diese Integration anlegt, nach Gerät gruppiert, mit allen Attributen.
 - **[Services-Referenz](Services-Referenz)** — alle elf `waipu.*`-Services mit Beispiel-Aufrufen, auch die Erinnerungen, die den Fernseher umschalten.
 - **[Android-TV-Senderwechsel](Android-TV-Senderwechsel)** — Sender wechseln und Aufnahmen direkt auf dem Fernseher abspielen.

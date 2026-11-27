@@ -8,8 +8,8 @@
 - **No 2FA.** waipu only supports plain password login today. If 2FA is ever enabled on your account, the login flow will stop working until this integration is reworked to support it.
 - **API breakage.** waipu has blocked older app versions server-side more than once. If the integration suddenly returns nothing (stations, EPG, or recordings all empty), check for an update to this integration before assuming something else is wrong.
 - **Cloud DVR features need the right subscription.** Recording buttons/sensors/the calendar only appear for Perfect, Perfect Plus, or O2 TV L/XL — detected from your subscription's name server-side, not something you can override locally.
-- **Android TV app-state detection is one-directional in what it can tell you.** `current_activity` (used to derive the media_player's state, see [Entities Reference](Entities-Reference)) only reveals whether waipu is the foreground app — never which channel. Configure the TV's Google Cast entity to see what's actually playing.
-- **What Google Cast can't tell.** Ads aren't visible (the program and position just keep running). The same title on several channels at once (regional programs) keeps the current channel rather than guessing. The waiputhek is recognized and opens as a source; HA can't start a specific movie, though.
+- **Android TV app-state detection is one-directional in what it can tell you.** `current_activity` (used to derive the media_player's state, see [Entities Reference](Entities-Reference)) only reveals whether waipu is the foreground app — never which channel. Configure the TV's ADB entity to see what's actually playing.
+- **What the TV can't tell.** Ads aren't visible (the program and position just keep running). If the same title airs on several channels at once, the one you watched last wins; if you watched none of them before, the card shows only the title without a channel. For the waiputhek there's only the title — no image, no progress bar, no seeking; it opens as a source, but HA can't start a specific movie.
 - **Seeking/restart is up to waipu per program.** Where a program forbids seeking (often on private channels live), waipu ignores it and the TV shows "Spulen nicht verfügbar" (seeking not available); `restart_available` is then `false`. Seeking in recordings always worked in testing.
 
 ## Common issues
@@ -20,7 +20,7 @@
 
 **The media_player entity stays `idle` even though waipu is clearly on.** If it was opened some other way (its own remote, another automation) rather than through this integration, `state` should still flip to `playing` via `current_activity` — but only once the coordinator has picked that up. If it doesn't, confirm the configured Android TV remote entity's `current_activity` attribute actually shows the waipu package (`de.exaring.waipu`) — check its state under *Developer Tools → States*.
 
-**The waipu player doesn't follow a switch made on the TV.** Check that the Google Cast entity is set under *Configure → Android TV* and that, while waipu plays, it shows `app_name: waipu.tv` and a `media_title` (*Developer Tools → States*). A brand-new program can take until the next poll (5 minutes) to be found in the EPG.
+**The waipu player doesn't follow a switch made on the TV.** Check that the ADB entity is set under *Configure → Android TV* and that it is reachable (not `unavailable`; debugging must be switched on at the TV and Home Assistant confirmed there once). While waipu plays, its `adb_response` attribute holds the title (*Developer Tools → States*). A brand-new program can take until the next poll (5 minutes) to be found in the EPG.
 
 **Recording entities/services don't show up at all.** Your subscription doesn't include cloud DVR — see *Cloud DVR features* above. This isn't configurable; it's read from your account.
 

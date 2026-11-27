@@ -95,7 +95,7 @@ data:
 
 ## `waipu.restart_program`
 
-Startet die gerade am Android TV laufende Live-Sendung von vorn — das „Restart“ von waipu. Nur Android TV; die Google-Cast-Entität ist dafür nicht nötig. Manche Sendungen erlauben das nicht (waipu verbietet dort das Spulen, z. B. bei ProSieben/SAT.1) — dann bricht der Aufruf mit einer Meldung ab; das Attribut `restart_available` der waipu-Wiedergabe sagt es vorher.
+Startet die gerade am Android TV laufende Live-Sendung von vorn — das „Restart“ von waipu. Nur Android TV; die ADB-Entität ist dafür nicht nötig. Manche Sendungen erlauben das nicht (waipu verbietet dort das Spulen, z. B. bei ProSieben/SAT.1) — dann bricht der Aufruf mit einer Meldung ab; das Attribut `restart_available` der waipu-Wiedergabe sagt es vorher.
 
 ```yaml
 service: waipu.restart_program
